@@ -29,7 +29,9 @@
     </header>
 
     <!-- 文章内容 -->
-    <div class="article-content" v-html="renderedContent" />
+    <div class="article-content">
+      <MDC :value="article.content" />
+    </div>
 
     <!-- 文章底部 -->
     <footer class="article-footer">
@@ -75,49 +77,7 @@ const props = withDefaults(defineProps<Props>(), {
 const article = computed(() => mockArticles.find(a => a.id === props.articleId) || mockArticles[0])
 const relatedArticles = computed(() => getRelatedArticles(props.articleId, 3))
 
-// 简单的 Markdown 渲染（实际项目中应使用专业的 Markdown 库）
-const renderedContent = computed(() => {
-  let content = article.value.content
-
-  // 转义 HTML
-  content = content.replace(/&/g, '&amp;')
-  content = content.replace(/</g, '&lt;')
-  content = content.replace(/>/g, '&gt;')
-
-  // 标题
-  content = content.replace(/^### (.+)$/gm, '<h3 id="$1" class="heading-3">$1</h3>')
-  content = content.replace(/^## (.+)$/gm, '<h2 id="$1" class="heading-2">$1</h2>')
-  content = content.replace(/^# (.+)$/gm, '<h1 class="heading-1">$1</h1>')
-
-  // 代码块
-  content = content.replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre class="code-block"><code class="language-$1">$2</code></pre>')
-
-  // 行内代码
-  content = content.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
-
-  // 粗体和斜体
-  content = content.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-  content = content.replace(/\*([^*]+)\*/g, '<em>$1</em>')
-
-  // 链接
-  content = content.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="article-link" target="_blank">$1</a>')
-
-  // 列表
-  content = content.replace(/^- (.+)$/gm, '<li class="list-item">$1</li>')
-  content = content.replace(/(<li class="list-item">.*<\/li>)/s, '<ul class="list">$1</ul>')
-
-  // 段落
-  content = content.replace(/\n\n/g, '</p><p class="paragraph">')
-  content = '<p class="paragraph">' + content + '</p>'
-
-  // 水平线
-  content = content.replace(/---/g, '<hr class="divider" />')
-
-  return content
-})
-
 function handleLike() {
-  // 模拟点赞功能
   article.value.likeCount++
 }
 </script>
@@ -184,14 +144,14 @@ function handleLike() {
   color: #374151;
 }
 
-.article-content :deep(.heading-1) {
+.article-content :deep(h1) {
   font-size: 1.875rem;
   font-weight: 700;
   color: #1f2937;
   margin: 2rem 0 1rem;
 }
 
-.article-content :deep(.heading-2) {
+.article-content :deep(h2) {
   font-size: 1.5rem;
   font-weight: 600;
   color: #1f2937;
@@ -200,18 +160,18 @@ function handleLike() {
   border-bottom: 2px solid #e5e7eb;
 }
 
-.article-content :deep(.heading-3) {
+.article-content :deep(h3) {
   font-size: 1.25rem;
   font-weight: 600;
   color: #374151;
   margin: 1.5rem 0 0.75rem;
 }
 
-.article-content :deep(.paragraph) {
+.article-content :deep(p) {
   margin: 0 0 1rem;
 }
 
-.article-content :deep(.code-block) {
+.article-content :deep(pre) {
   background-color: #1f2937;
   color: #f9fafb;
   padding: 1.5rem;
@@ -223,7 +183,7 @@ function handleLike() {
   line-height: 1.6;
 }
 
-.article-content :deep(.inline-code) {
+.article-content :deep(code) {
   background-color: #f3f4f6;
   color: #ec4899;
   padding: 0.125rem 0.375rem;
@@ -232,30 +192,80 @@ function handleLike() {
   font-size: 0.875em;
 }
 
-.article-content :deep(.list) {
+.article-content :deep(pre code) {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border-radius: 0;
+}
+
+.article-content :deep(ul),
+.article-content :deep(ol) {
   margin: 1rem 0;
   padding-left: 1.5rem;
 }
 
-.article-content :deep(.list-item) {
+.article-content :deep(li) {
   margin-bottom: 0.5rem;
   color: #4b5563;
 }
 
-.article-content :deep(.article-link) {
+.article-content :deep(a) {
   color: #059669;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.article-content :deep(.article-link:hover) {
+.article-content :deep(a:hover) {
   color: #047857;
 }
 
-.article-content :deep(.divider) {
+.article-content :deep(hr) {
   border: none;
   border-top: 2px solid #e5e7eb;
   margin: 2rem 0;
+}
+
+.article-content :deep(blockquote) {
+  border-left: 4px solid #059669;
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* 表格样式 */
+.article-content :deep(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  margin: 1.5rem 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.article-content :deep(th) {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #1f2937;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.article-content :deep(td) {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+  color: #4b5563;
+}
+
+.article-content :deep(tr:last-child td) {
+  border-bottom: none;
+}
+
+.article-content :deep(tr:hover td) {
+  background-color: #f9fafb;
 }
 
 .article-footer {
@@ -379,7 +389,7 @@ function handleLike() {
     padding: 1.5rem;
   }
 
-  .article-content :deep(.code-block) {
+  .article-content :deep(pre) {
     padding: 1rem;
     font-size: 0.8125rem;
   }
