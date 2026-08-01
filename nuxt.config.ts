@@ -11,6 +11,7 @@ export default defineNuxtConfig({
     ],
     providers: {
       google: false,
+      googleicons: false,
     },
   },
   compatibilityDate: '2025-07-15',
