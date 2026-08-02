@@ -45,6 +45,9 @@
         </div>
       </div>
     </footer>
+
+    <!-- 回到顶部按钮 -->
+    <BackToTop />
   </div>
 </template>
 
