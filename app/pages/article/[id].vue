@@ -152,6 +152,7 @@ const articleId = computed(() => route.params.id as string || '1')
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  align-self: start;
 }
 
 /* 底部 */

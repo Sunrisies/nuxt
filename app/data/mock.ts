@@ -653,6 +653,16 @@ export const mockArticles: Article[] = [
   },
 ]
 
+// 生成 slug ID（与 MDC 渲染的标题 ID 保持一致）
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^\w\u4e00-\u9fff-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
 // 生成文章目录
 export function generateTableOfContents(articleId: string): TableOfContent[] {
   const article = mockArticles.find(a => a.id === articleId)
@@ -662,13 +672,13 @@ export function generateTableOfContents(articleId: string): TableOfContent[] {
   const toc: TableOfContent[] = []
   let currentH2: TableOfContent | null = null
 
-  lines.forEach((line, index) => {
+  lines.forEach((line) => {
     const h2Match = line.match(/^## (.+)/)
     const h3Match = line.match(/^### (.+)/)
 
     if (h2Match) {
       const item: TableOfContent = {
-        id: `toc-${index}`,
+        id: slugify(h2Match[1]!),
         title: h2Match[1]!,
         level: 2,
         children: [],
@@ -677,7 +687,7 @@ export function generateTableOfContents(articleId: string): TableOfContent[] {
       currentH2 = item
     } else if (h3Match && currentH2) {
       currentH2.children?.push({
-        id: `toc-${index}`,
+        id: slugify(h3Match[1]!),
         title: h3Match[1]!,
         level: 3,
       })

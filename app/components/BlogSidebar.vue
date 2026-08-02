@@ -1,7 +1,7 @@
 <template>
   <aside class="blog-sidebar">
-    <!-- 目录导航 -->
-    <div class="sidebar-section">
+    <!-- 目录导航 - 固定在视口 -->
+    <div ref="tocRef" class="toc-wrapper" :style="tocStyle">
       <h3 class="sidebar-title">文章目录</h3>
       <nav class="toc-nav">
         <ul class="toc-list">
@@ -30,39 +30,45 @@
       </nav>
     </div>
 
-    <!-- 热门文章 -->
-    <div class="sidebar-section">
-      <h3 class="sidebar-title">热门文章</h3>
-      <ul class="article-list">
-        <li v-for="article in popularArticles" :key="article.id" class="article-item">
-          <NuxtLink :to="`/article/${article.id}`" class="article-link">
-            <span class="article-title">{{ article.title }}</span>
-            <span class="article-meta">{{ article.viewCount }} 次阅读</span>
-          </NuxtLink>
-        </li>
-      </ul>
-    </div>
+    <!-- 占位元素，防止目录脱离文档流后塌陷 -->
+    <div :style="{ height: tocHeight }"></div>
 
-    <!-- 最新文章 -->
-    <div class="sidebar-section">
-      <h3 class="sidebar-title">最新文章</h3>
-      <ul class="article-list">
-        <li v-for="article in recentArticles" :key="article.id" class="article-item">
-          <NuxtLink :to="`/article/${article.id}`" class="article-link">
-            <span class="article-title">{{ article.title }}</span>
-            <span class="article-meta">{{ article.createdAt }}</span>
-          </NuxtLink>
-        </li>
-      </ul>
-    </div>
+    <!-- 以下内容随页面滚动 -->
+    <div class="sidebar-scrollable">
+      <!-- 热门文章 -->
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">热门文章</h3>
+        <ul class="article-list">
+          <li v-for="article in popularArticles" :key="article.id" class="article-item">
+            <NuxtLink :to="`/article/${article.id}`" class="article-link">
+              <span class="article-title">{{ article.title }}</span>
+              <span class="article-meta">{{ article.viewCount }} 次阅读</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
 
-    <!-- 分类标签 -->
-    <div class="sidebar-section">
-      <h3 class="sidebar-title">文章分类</h3>
-      <div class="category-tags">
-        <span v-for="category in categories" :key="category.id" class="category-tag">
-          {{ category.name }} ({{ category.count }})
-        </span>
+      <!-- 最新文章 -->
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">最新文章</h3>
+        <ul class="article-list">
+          <li v-for="article in recentArticles" :key="article.id" class="article-item">
+            <NuxtLink :to="`/article/${article.id}`" class="article-link">
+              <span class="article-title">{{ article.title }}</span>
+              <span class="article-meta">{{ article.createdAt }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 分类标签 -->
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">文章分类</h3>
+        <div class="category-tags">
+          <span v-for="category in categories" :key="category.id" class="category-tag">
+            {{ category.name }} ({{ category.count }})
+          </span>
+        </div>
       </div>
     </div>
   </aside>
@@ -80,9 +86,30 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const tableOfContents = computed(() => generateTableOfContents(props.articleId))
-const popularArticles = getPopularArticles(5)
-const recentArticles = getRecentArticles(5)
+const popularArticles = getPopularArticles(3)
+const recentArticles = getRecentArticles(3)
 const categories = mockCategories
+
+const tocRef = ref<HTMLElement | null>(null)
+const tocHeight = ref('0px')
+const tocStyle = ref({})
+
+function updateTocPosition() {
+  if (!tocRef.value) return
+
+  const rect = tocRef.value.getBoundingClientRect()
+  const scrollTop = window.scrollY || document.documentElement.scrollTop
+  tocHeight.value = `${rect.height}px`
+
+  tocStyle.value = {
+    position: 'fixed',
+    top: `${rect.top}px`,
+    width: `${rect.width}px`,
+    right: `${window.innerWidth - rect.right}px`,
+    backgroundColor: 'white',
+    zIndex: 10,
+  }
+}
 
 function scrollToSection(id: string) {
   const element = document.getElementById(id)
@@ -90,20 +117,33 @@ function scrollToSection(id: string) {
     element.scrollIntoView({ behavior: 'smooth' })
   }
 }
+
+onMounted(() => {
+  updateTocPosition()
+  window.addEventListener('resize', updateTocPosition)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', updateTocPosition)
+})
 </script>
 
 <style scoped>
 .blog-sidebar {
-  position: sticky;
-  top: 2rem;
+  top:2rem;
   padding: 1.5rem;
   background-color: white;
   border-radius: 0.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
+.toc-wrapper {
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 1.5rem;
+}
+
 .sidebar-section {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .sidebar-section:last-child {
@@ -120,7 +160,7 @@ function scrollToSection(id: string) {
 }
 
 .toc-nav {
-  max-height: 300px;
+  max-height: calc(100vh - 12rem);
   overflow-y: auto;
 }
 
