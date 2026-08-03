@@ -1,51 +1,51 @@
 <template>
-  <div class="about-layout">
+  <div class="min-h-screen flex flex-col bg-gray-50">
     <!-- 头部导航 -->
-    <header class="blog-header">
-      <div class="header-container">
-        <div class="header-left">
-          <h1 class="blog-title">
-            <NuxtLink to="/" class="title-link">小明的博客</NuxtLink>
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex flex-col">
+          <h1 class="text-2xl font-bold text-gray-900 m-0">
+            <NuxtLink to="/" class="no-underline text-inherit transition-colors duration-200 hover:text-emerald-600">小明的博客</NuxtLink>
           </h1>
-          <p class="blog-subtitle">热爱生活，热爱技术，喜欢分享</p>
+          <p class="text-sm text-gray-500 mt-1">热爱生活，热爱技术，喜欢分享</p>
         </div>
-        <nav class="header-nav">
-          <NuxtLink to="/" class="nav-link">首页</NuxtLink>
-          <NuxtLink to="/category/tech" class="nav-link">技术分享</NuxtLink>
-          <NuxtLink to="/category/life" class="nav-link">生活随笔</NuxtLink>
-          <NuxtLink to="/category/travel" class="nav-link">旅行游记</NuxtLink>
-          <NuxtLink to="/about" class="nav-link nav-link--active">关于我</NuxtLink>
+        <nav class="flex gap-6">
+          <NuxtLink to="/" class="no-underline text-gray-500 text-sm font-medium py-2 border-b-2 border-transparent transition-all duration-200 hover:text-emerald-600 hover:border-emerald-600">首页</NuxtLink>
+          <NuxtLink to="/category/tech" class="no-underline text-gray-500 text-sm font-medium py-2 border-b-2 border-transparent transition-all duration-200 hover:text-emerald-600 hover:border-emerald-600">技术分享</NuxtLink>
+          <NuxtLink to="/category/life" class="no-underline text-gray-500 text-sm font-medium py-2 border-b-2 border-transparent transition-all duration-200 hover:text-emerald-600 hover:border-emerald-600">生活随笔</NuxtLink>
+          <NuxtLink to="/category/travel" class="no-underline text-gray-500 text-sm font-medium py-2 border-b-2 border-transparent transition-all duration-200 hover:text-emerald-600 hover:border-emerald-600">旅行游记</NuxtLink>
+          <NuxtLink to="/about" class="no-underline text-emerald-600 text-sm font-medium py-2 border-b-2 border-emerald-600">关于我</NuxtLink>
         </nav>
       </div>
     </header>
 
     <!-- 主体内容区域 -->
-    <main class="about-main">
-      <div class="main-container">
+    <main class="flex-1 py-8">
+      <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-[1fr_320px] gap-8">
         <!-- 左侧：关于内容 -->
-        <div class="content-area">
-          <div class="about-card">
-            <div class="about-header">
-              <div class="about-avatar">
-                <img :src="user.avatar" :alt="user.name" class="avatar-img" />
+        <div class="min-w-0">
+          <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+            <div class="flex gap-8 p-8 bg-gradient-to-br from-emerald-50 to-emerald-100 max-md:flex-col max-md:items-center max-md:text-center max-md:p-6">
+              <div class="w-[120px] h-[120px] rounded-full overflow-hidden border-4 border-white shadow-lg flex-shrink-0 max-md:w-[100px] max-md:h-[100px]">
+                <img :src="user.avatar" :alt="user.name" class="w-full h-full object-cover" />
               </div>
-              <div class="about-info">
-                <h2 class="about-name">{{ user.name }}</h2>
-                <p class="about-bio">{{ user.bio }}</p>
-                <div class="about-links">
-                  <a v-if="user.website" :href="user.website" target="_blank" class="about-link">
+              <div class="flex-1">
+                <h2 class="text-3xl font-bold text-gray-900 mb-3 max-md:text-2xl">{{ user.name }}</h2>
+                <p class="text-base text-gray-600 leading-relaxed mb-6">{{ user.bio }}</p>
+                <div class="flex flex-wrap gap-3 max-md:justify-center">
+                  <a v-if="user.website" :href="user.website" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 no-underline text-sm rounded-md shadow-sm transition-all duration-200 hover:bg-emerald-600 hover:text-white hover:-translate-y-0.5 hover:shadow-md">
                     <Globe :size="16" />
                     个人网站
                   </a>
-                  <a v-if="user.socialLinks.github" :href="user.socialLinks.github" target="_blank" class="about-link">
+                  <a v-if="user.socialLinks.github" :href="user.socialLinks.github" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 no-underline text-sm rounded-md shadow-sm transition-all duration-200 hover:bg-emerald-600 hover:text-white hover:-translate-y-0.5 hover:shadow-md">
                     <Github :size="16" />
                     GitHub
                   </a>
-                  <a v-if="user.socialLinks.twitter" :href="user.socialLinks.twitter" target="_blank" class="about-link">
+                  <a v-if="user.socialLinks.twitter" :href="user.socialLinks.twitter" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 no-underline text-sm rounded-md shadow-sm transition-all duration-200 hover:bg-emerald-600 hover:text-white hover:-translate-y-0.5 hover:shadow-md">
                     <Twitter :size="16" />
                     Twitter
                   </a>
-                  <a v-if="user.socialLinks.email" :href="`mailto:${user.socialLinks.email}`" class="about-link">
+                  <a v-if="user.socialLinks.email" :href="`mailto:${user.socialLinks.email}`" class="inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700 no-underline text-sm rounded-md shadow-sm transition-all duration-200 hover:bg-emerald-600 hover:text-white hover:-translate-y-0.5 hover:shadow-md">
                     <Mail :size="16" />
                     邮箱
                   </a>
@@ -53,70 +53,70 @@
               </div>
             </div>
 
-            <div class="about-content">
-              <h3 class="section-title">关于博客</h3>
-              <p class="section-text">
+            <div class="p-8">
+              <h3 class="text-xl font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">关于博客</h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-6">
                 这是我的个人博客，主要用于分享技术文章、生活感悟和旅行游记。
                 博客使用 Nuxt.js 构建，采用清新简约的设计风格。
               </p>
 
-              <h3 class="section-title">技术栈</h3>
-              <div class="tech-stack">
-                <span class="tech-item">Nuxt.js</span>
-                <span class="tech-item">Vue 3</span>
-                <span class="tech-item">TypeScript</span>
-                <span class="tech-item">Tailwind CSS</span>
-                <span class="tech-item">Vite</span>
+              <h3 class="text-xl font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">技术栈</h3>
+              <div class="flex flex-wrap gap-3 mb-6">
+                <span class="inline-block px-4 py-2 bg-emerald-50 text-emerald-600 text-sm font-medium rounded-md border border-emerald-200">Nuxt.js</span>
+                <span class="inline-block px-4 py-2 bg-emerald-50 text-emerald-600 text-sm font-medium rounded-md border border-emerald-200">Vue 3</span>
+                <span class="inline-block px-4 py-2 bg-emerald-50 text-emerald-600 text-sm font-medium rounded-md border border-emerald-200">TypeScript</span>
+                <span class="inline-block px-4 py-2 bg-emerald-50 text-emerald-600 text-sm font-medium rounded-md border border-emerald-200">Tailwind CSS</span>
+                <span class="inline-block px-4 py-2 bg-emerald-50 text-emerald-600 text-sm font-medium rounded-md border border-emerald-200">Vite</span>
               </div>
 
-              <h3 class="section-title">联系方式</h3>
-              <p class="section-text">
+              <h3 class="text-xl font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">联系方式</h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-6">
                 如果你有任何问题或建议，欢迎通过以下方式联系我：
               </p>
-              <ul class="contact-list">
-                <li class="contact-item">邮箱：{{ user.socialLinks.email }}</li>
-                <li class="contact-item">GitHub：{{ user.socialLinks.github }}</li>
-                <li class="contact-item">Twitter：{{ user.socialLinks.twitter }}</li>
+              <ul class="list-none p-0 m-0 mb-6">
+                <li class="py-2 text-sm text-gray-600 border-b border-gray-100 last:border-b-0">邮箱：{{ user.socialLinks.email }}</li>
+                <li class="py-2 text-sm text-gray-600 border-b border-gray-100 last:border-b-0">GitHub：{{ user.socialLinks.github }}</li>
+                <li class="py-2 text-sm text-gray-600 border-b border-gray-100 last:border-b-0">Twitter：{{ user.socialLinks.twitter }}</li>
               </ul>
 
-              <h3 class="section-title">友情链接</h3>
-              <div class="friend-links">
-                <a href="#" class="friend-link">Vue.js 官方文档</a>
-                <a href="#" class="friend-link">Nuxt.js 官方文档</a>
-                <a href="#" class="friend-link">Tailwind CSS</a>
-                <a href="#" class="friend-link">Vite 官方文档</a>
+              <h3 class="text-xl font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">友情链接</h3>
+              <div class="flex flex-wrap gap-3">
+                <a href="#" class="inline-block px-4 py-2 bg-gray-100 text-gray-700 no-underline text-sm rounded-md transition-all duration-200 hover:bg-emerald-600 hover:text-white">Vue.js 官方文档</a>
+                <a href="#" class="inline-block px-4 py-2 bg-gray-100 text-gray-700 no-underline text-sm rounded-md transition-all duration-200 hover:bg-emerald-600 hover:text-white">Nuxt.js 官方文档</a>
+                <a href="#" class="inline-block px-4 py-2 bg-gray-100 text-gray-700 no-underline text-sm rounded-md transition-all duration-200 hover:bg-emerald-600 hover:text-white">Tailwind CSS</a>
+                <a href="#" class="inline-block px-4 py-2 bg-gray-100 text-gray-700 no-underline text-sm rounded-md transition-all duration-200 hover:bg-emerald-600 hover:text-white">Vite 官方文档</a>
               </div>
             </div>
           </div>
         </div>
 
         <!-- 右侧：侧边栏（PC和平板显示，移动端隐藏） -->
-        <aside class="sidebar-area">
+        <aside class="hidden md:flex flex-col gap-6">
           <!-- 最新文章 -->
-          <div class="sidebar-section">
-            <h3 class="sidebar-title">最新文章</h3>
-            <ul class="article-list">
-              <li v-for="article in recentArticles" :key="article.id" class="article-item">
-                <NuxtLink :to="`/article/${article.id}`" class="article-link">
-                  <span class="article-title">{{ article.title }}</span>
-                  <span class="article-meta">{{ article.createdAt }}</span>
+          <div class="bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">最新文章</h3>
+            <ul class="list-none p-0 m-0">
+              <li v-for="article in recentArticles" :key="article.id" class="mb-3 pb-3 border-b border-gray-100 last:mb-0 last:pb-0 last:border-b-0">
+                <NuxtLink :to="`/article/${article.id}`" class="block no-underline">
+                  <span class="block text-sm text-gray-700 leading-snug transition-colors duration-200 hover:text-emerald-600">{{ article.title }}</span>
+                  <span class="block text-xs text-gray-400 mt-1">{{ article.createdAt }}</span>
                 </NuxtLink>
               </li>
             </ul>
           </div>
 
           <!-- 分类标签 -->
-          <div class="sidebar-section">
-            <h3 class="sidebar-title">文章分类</h3>
-            <div class="category-list">
+          <div class="bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">文章分类</h3>
+            <div class="flex flex-col gap-2">
               <NuxtLink
                 v-for="category in categories"
                 :key="category.id"
                 :to="`/category/${category.id}`"
-                class="category-item"
+                class="flex justify-between items-center px-3 py-2 no-underline text-gray-700 rounded-md transition-all duration-200 hover:bg-emerald-50 hover:text-emerald-600"
               >
-                <span class="category-name">{{ category.name }}</span>
-                <span class="category-count">{{ category.count }}</span>
+                <span class="text-sm">{{ category.name }}</span>
+                <span class="inline-block px-2 py-0.5 bg-gray-100 text-gray-500 text-xs rounded-full">{{ category.count }}</span>
               </NuxtLink>
             </div>
           </div>
@@ -125,13 +125,13 @@
     </main>
 
     <!-- 底部 -->
-    <footer class="blog-footer">
-      <div class="footer-container">
-        <p class="footer-text">© 2024 小明的博客. All rights reserved.</p>
-        <div class="footer-links">
-          <a href="#" class="footer-link">隐私政策</a>
-          <a href="#" class="footer-link">使用条款</a>
-          <a href="#" class="footer-link">联系我们</a>
+    <footer class="bg-white border-t border-gray-200 py-8 mt-auto">
+      <div class="max-w-6xl mx-auto px-6 flex justify-between items-center max-md:flex-col max-md:gap-4 max-md:text-center">
+        <p class="text-sm text-gray-500 m-0">© 2024 小明的博客. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-sm text-gray-500 no-underline transition-colors duration-200 hover:text-emerald-600">隐私政策</a>
+          <a href="#" class="text-sm text-gray-500 no-underline transition-colors duration-200 hover:text-emerald-600">使用条款</a>
+          <a href="#" class="text-sm text-gray-500 no-underline transition-colors duration-200 hover:text-emerald-600">联系我们</a>
         </div>
       </div>
     </footer>
@@ -146,528 +146,3 @@ const user = mockUser
 const categories = mockCategories
 const recentArticles = mockArticles.slice(0, 5)
 </script>
-
-<style scoped>
-.about-layout {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-color: #f9fafb;
-}
-
-/* 头部导航 */
-.blog-header {
-  background-color: white;
-  border-bottom: 1px solid #e5e7eb;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.header-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.header-left {
-  display: flex;
-  flex-direction: column;
-}
-
-.blog-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #1f2937;
-  margin: 0;
-}
-
-.title-link {
-  text-decoration: none;
-  color: inherit;
-  transition: color 0.2s;
-}
-
-.title-link:hover {
-  color: #059669;
-}
-
-.blog-subtitle {
-  font-size: 0.875rem;
-  color: #6b7280;
-  margin: 0.25rem 0 0;
-}
-
-.header-nav {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.nav-link {
-  text-decoration: none;
-  color: #6b7280;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  padding: 0.5rem 0;
-  border-bottom: 2px solid transparent;
-  transition: all 0.2s;
-}
-
-.nav-link:hover {
-  color: #059669;
-  border-bottom-color: #059669;
-}
-
-.nav-link--active {
-  color: #059669;
-  border-bottom-color: #059669;
-}
-
-/* 主体内容 */
-.about-main {
-  flex: 1;
-  padding: 2rem 0;
-}
-
-.main-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 2rem;
-}
-
-/* 左侧内容区域 */
-.content-area {
-  min-width: 0;
-}
-
-.about-card {
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
-.about-header {
-  display: flex;
-  gap: 2rem;
-  padding: 2rem;
-  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-}
-
-.about-avatar {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 4px solid white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  flex-shrink: 0;
-}
-
-.avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.about-info {
-  flex: 1;
-}
-
-.about-name {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #1f2937;
-  margin: 0 0 0.75rem;
-}
-
-.about-bio {
-  font-size: 1rem;
-  color: #4b5563;
-  line-height: 1.6;
-  margin: 0 0 1.5rem;
-}
-
-.about-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.about-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background-color: white;
-  color: #374151;
-  text-decoration: none;
-  font-size: 0.875rem;
-  border-radius: 0.375rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s;
-}
-
-.about-link:hover {
-  background-color: #059669;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.about-content {
-  padding: 2rem;
-}
-
-.section-title {
-  font-size: 1.375rem;
-  font-weight: 600;
-  color: #1f2937;
-  margin: 0 0 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid #e5e7eb;
-}
-
-.section-title:first-child {
-  margin-top: 0;
-}
-
-.section-text {
-  font-size: 0.9375rem;
-  color: #4b5563;
-  line-height: 1.8;
-  margin: 0 0 1.5rem;
-}
-
-.tech-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.tech-item {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  background-color: #ecfdf5;
-  color: #059669;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 0.375rem;
-  border: 1px solid #a7f3d0;
-}
-
-.contact-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.5rem;
-}
-
-.contact-item {
-  padding: 0.5rem 0;
-  font-size: 0.9375rem;
-  color: #4b5563;
-  border-bottom: 1px solid #f3f4f6;
-}
-
-.contact-item:last-child {
-  border-bottom: none;
-}
-
-.friend-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.friend-link {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  background-color: #f3f4f6;
-  color: #374151;
-  text-decoration: none;
-  font-size: 0.875rem;
-  border-radius: 0.375rem;
-  transition: all 0.2s;
-}
-
-.friend-link:hover {
-  background-color: #059669;
-  color: white;
-}
-
-/* 右侧侧边栏 */
-.sidebar-area {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.sidebar-section {
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  padding: 1.5rem;
-}
-
-.sidebar-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #1f2937;
-  margin: 0 0 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid #e5e7eb;
-}
-
-.article-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.article-item {
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid #f3f4f6;
-}
-
-.article-item:last-child {
-  margin-bottom: 0;
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.article-link {
-  display: block;
-  text-decoration: none;
-}
-
-.article-title {
-  display: block;
-  font-size: 0.875rem;
-  color: #374151;
-  line-height: 1.4;
-  transition: color 0.2s;
-}
-
-.article-link:hover .article-title {
-  color: #059669;
-}
-
-.article-meta {
-  display: block;
-  font-size: 0.75rem;
-  color: #9ca3af;
-  margin-top: 0.25rem;
-}
-
-.category-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.category-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem 0.75rem;
-  text-decoration: none;
-  color: #374151;
-  border-radius: 0.375rem;
-  transition: all 0.2s;
-}
-
-.category-item:hover {
-  background-color: #ecfdf5;
-  color: #059669;
-}
-
-.category-name {
-  font-size: 0.9375rem;
-}
-
-.category-count {
-  display: inline-block;
-  padding: 0.125rem 0.5rem;
-  background-color: #f3f4f6;
-  color: #6b7280;
-  font-size: 0.75rem;
-  border-radius: 9999px;
-}
-
-.category-item:hover .category-count {
-  background-color: #a7f3d0;
-  color: #059669;
-}
-
-/* 底部 */
-.blog-footer {
-  background-color: white;
-  border-top: 1px solid #e5e7eb;
-  padding: 2rem 0;
-  margin-top: auto;
-}
-
-.footer-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.footer-text {
-  font-size: 0.875rem;
-  color: #6b7280;
-  margin: 0;
-}
-
-.footer-links {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.footer-link {
-  font-size: 0.875rem;
-  color: #6b7280;
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.footer-link:hover {
-  color: #059669;
-}
-
-/* 响应式布局 */
-
-/* 平板端 (768px - 1024px) */
-@media (max-width: 1024px) {
-  .main-container {
-    grid-template-columns: 1fr 280px;
-    gap: 1.5rem;
-  }
-
-  .header-container {
-    padding: 1rem 1.5rem;
-  }
-
-  .blog-title {
-    font-size: 1.25rem;
-  }
-
-  .nav-link {
-    font-size: 0.875rem;
-  }
-
-  .about-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .about-links {
-    justify-content: center;
-  }
-
-  .about-name {
-    font-size: 1.75rem;
-  }
-}
-
-/* 移动端 (< 768px) */
-@media (max-width: 768px) {
-  .header-container {
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem;
-  }
-
-  .header-left {
-    align-items: center;
-    text-align: center;
-  }
-
-  .header-nav {
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .nav-link {
-    font-size: 0.8125rem;
-    padding: 0.375rem 0;
-  }
-
-  .main-container {
-    grid-template-columns: 1fr;
-    padding: 0 1rem;
-  }
-
-  .sidebar-area {
-    display: none;
-  }
-
-  .about-header {
-    padding: 1.5rem;
-  }
-
-  .about-avatar {
-    width: 100px;
-    height: 100px;
-  }
-
-  .about-name {
-    font-size: 1.5rem;
-  }
-
-  .about-content {
-    padding: 1.5rem;
-  }
-
-  .footer-container {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: center;
-  }
-}
-
-/* 小移动端 (< 480px) */
-@media (max-width: 480px) {
-  .header-nav {
-    gap: 0.75rem;
-  }
-
-  .nav-link {
-    font-size: 0.75rem;
-  }
-
-  .about-header {
-    padding: 1rem;
-  }
-
-  .about-avatar {
-    width: 80px;
-    height: 80px;
-  }
-
-  .about-name {
-    font-size: 1.25rem;
-  }
-
-  .about-content {
-    padding: 1rem;
-  }
-
-  .section-title {
-    font-size: 1.125rem;
-  }
-}
-</style>
