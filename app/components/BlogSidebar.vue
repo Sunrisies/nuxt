@@ -1,24 +1,24 @@
 <template>
-  <aside class="blog-sidebar">
+  <aside class="top-8 p-6 bg-white rounded-lg shadow-sm">
     <!-- 目录导航 - 固定在视口 -->
-    <div ref="tocRef" class="toc-wrapper" :style="tocStyle">
-      <h3 class="sidebar-title">文章目录</h3>
-      <nav class="toc-nav">
-        <ul class="toc-list">
-          <li v-for="item in tableOfContents" :key="item.id" class="toc-item">
+    <div ref="tocRef" class="border-b border-gray-200 pb-6" :style="tocStyle">
+      <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">文章目录</h3>
+      <nav class="max-h-[calc(100vh-12rem)] overflow-y-auto">
+        <ul class="list-none p-0 m-0">
+          <li v-for="item in tableOfContents" :key="item.id" class="mb-1">
             <a
               :href="`#${item.id}`"
-              class="toc-link"
-              :class="{ 'toc-link--h3': item.level === 3 }"
+              class="block px-2 py-1.5 text-gray-500 no-underline text-sm rounded transition-all duration-200 hover:text-emerald-600 hover:bg-emerald-50"
+              :class="{ 'text-xs text-gray-400': item.level === 3 }"
               @click.prevent="scrollToSection(item.id)"
             >
               {{ item.title }}
             </a>
-            <ul v-if="item.children?.length" class="toc-sublist">
-              <li v-for="child in item.children" :key="child.id" class="toc-item">
+            <ul v-if="item.children?.length" class="list-none pl-4 mt-1 mb-2">
+              <li v-for="child in item.children" :key="child.id" class="mb-1">
                 <a
                   :href="`#${child.id}`"
-                  class="toc-link toc-link--child"
+                  class="block px-2 py-1.5 text-gray-400 no-underline text-xs rounded transition-all duration-200 hover:text-emerald-600"
                   @click.prevent="scrollToSection(child.id)"
                 >
                   {{ child.title }}
@@ -36,36 +36,36 @@
     <!-- 以下内容随页面滚动 -->
     <div class="sidebar-scrollable">
       <!-- 热门文章 -->
-      <div class="sidebar-section">
-        <h3 class="sidebar-title">热门文章</h3>
-        <ul class="article-list">
-          <li v-for="article in popularArticles" :key="article.id" class="article-item">
-            <NuxtLink :to="`/article/${article.id}`" class="article-link">
-              <span class="article-title">{{ article.title }}</span>
-              <span class="article-meta">{{ article.viewCount }} 次阅读</span>
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">热门文章</h3>
+        <ul class="list-none p-0 m-0">
+          <li v-for="article in popularArticles" :key="article.id" class="mb-3 pb-3 border-b border-gray-100">
+            <NuxtLink :to="`/article/${article.id}`" class="block no-underline">
+              <span class="block text-sm text-gray-700 leading-snug transition-colors duration-200 hover:text-emerald-600">{{ article.title }}</span>
+              <span class="block text-xs text-gray-400 mt-1">{{ article.viewCount }} 次阅读</span>
             </NuxtLink>
           </li>
         </ul>
       </div>
 
       <!-- 最新文章 -->
-      <div class="sidebar-section">
-        <h3 class="sidebar-title">最新文章</h3>
-        <ul class="article-list">
-          <li v-for="article in recentArticles" :key="article.id" class="article-item">
-            <NuxtLink :to="`/article/${article.id}`" class="article-link">
-              <span class="article-title">{{ article.title }}</span>
-              <span class="article-meta">{{ article.createdAt }}</span>
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">最新文章</h3>
+        <ul class="list-none p-0 m-0">
+          <li v-for="article in recentArticles" :key="article.id" class="mb-3 pb-3 border-b border-gray-100">
+            <NuxtLink :to="`/article/${article.id}`" class="block no-underline">
+              <span class="block text-sm text-gray-700 leading-snug transition-colors duration-200 hover:text-emerald-600">{{ article.title }}</span>
+              <span class="block text-xs text-gray-400 mt-1">{{ article.createdAt }}</span>
             </NuxtLink>
           </li>
         </ul>
       </div>
 
       <!-- 分类标签 -->
-      <div class="sidebar-section">
-        <h3 class="sidebar-title">文章分类</h3>
-        <div class="category-tags">
-          <span v-for="category in categories" :key="category.id" class="category-tag">
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">文章分类</h3>
+        <div class="flex flex-wrap gap-2">
+          <span v-for="category in categories" :key="category.id" class="inline-block px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full transition-all duration-200 cursor-pointer hover:bg-emerald-600 hover:text-white">
             {{ category.name }} ({{ category.count }})
           </span>
         </div>
@@ -128,143 +128,4 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped>
-.blog-sidebar {
-  top:2rem;
-  padding: 1.5rem;
-  background-color: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
 
-.toc-wrapper {
-  border-bottom: 1px solid #e5e7eb;
-  padding-bottom: 1.5rem;
-}
-
-.sidebar-section {
-  margin-bottom: 1.5rem;
-}
-
-.sidebar-section:last-child {
-  margin-bottom: 0;
-}
-
-.sidebar-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid #e5e7eb;
-}
-
-.toc-nav {
-  max-height: calc(100vh - 12rem);
-  overflow-y: auto;
-}
-
-.toc-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.toc-sublist {
-  list-style: none;
-  padding-left: 1rem;
-  margin: 0.25rem 0 0.5rem;
-}
-
-.toc-item {
-  margin-bottom: 0.25rem;
-}
-
-.toc-link {
-  display: block;
-  padding: 0.375rem 0.5rem;
-  color: #6b7280;
-  text-decoration: none;
-  font-size: 0.875rem;
-  border-radius: 0.25rem;
-  transition: all 0.2s;
-}
-
-.toc-link:hover {
-  color: #059669;
-  background-color: #ecfdf5;
-}
-
-.toc-link--child {
-  font-size: 0.8125rem;
-  color: #9ca3af;
-}
-
-.toc-link--child:hover {
-  color: #059669;
-}
-
-.article-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.article-item {
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid #f3f4f6;
-}
-
-.article-item:last-child {
-  margin-bottom: 0;
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.article-link {
-  display: block;
-  text-decoration: none;
-}
-
-.article-title {
-  display: block;
-  font-size: 0.875rem;
-  color: #374151;
-  line-height: 1.4;
-  transition: color 0.2s;
-}
-
-.article-link:hover .article-title {
-  color: #059669;
-}
-
-.article-meta {
-  display: block;
-  font-size: 0.75rem;
-  color: #9ca3af;
-  margin-top: 0.25rem;
-}
-
-.category-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.category-tag {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  background-color: #f3f4f6;
-  color: #4b5563;
-  font-size: 0.8125rem;
-  border-radius: 9999px;
-  transition: all 0.2s;
-  cursor: pointer;
-}
-
-.category-tag:hover {
-  background-color: #059669;
-  color: white;
-}
-</style>

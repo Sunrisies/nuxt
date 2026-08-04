@@ -1,7 +1,7 @@
 <template>
   <button
     v-show="visible"
-    class="back-to-top"
+    class="fixed bottom-8 right-8 w-11 h-11 bg-emerald-600 text-white border-0 rounded-full cursor-pointer flex items-center justify-center shadow-md transition-all duration-300 z-50 hover:bg-emerald-700 hover:-translate-y-0.5 hover:shadow-lg"
     @click="scrollToTop"
     title="回到顶部"
   >
@@ -39,29 +39,4 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped>
-.back-to-top {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  width: 44px;
-  height: 44px;
-  background-color: #059669;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s;
-  z-index: 50;
-}
 
-.back-to-top:hover {
-  background-color: #047857;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-</style>
