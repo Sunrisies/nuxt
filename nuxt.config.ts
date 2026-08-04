@@ -14,7 +14,9 @@ export default defineNuxtConfig({
       googleicons: false,
     },
   },
-  compatibilityDate: '2025-07-15',
+  nitro: {
+    noExternals: true,
+  },
+  compatibilityDate: 'latest',
   devtools: { enabled: true },
-
 })
