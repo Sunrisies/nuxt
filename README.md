@@ -1,75 +1,42 @@
-# Nuxt Minimal Starter
+# Blog Web
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+基于 Nuxt 4 构建的博客系统，使用 Nuxt UI 组件库和 MDC (Markdown Components) 支持。
 
-## Setup
+## 技术栈
 
-Make sure to install dependencies:
+- **框架**: Nuxt 4
+- **UI 组件**: @nuxt/ui
+- **样式**: Tailwind CSS 4
+- **Markdown**: @nuxtjs/mdc
+- **字体**: @nuxt/fonts (Inter via Bunny CDN)
+
+## 开发
 
 ```bash
-# npm
+# 安装依赖
 npm install
 
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+# 启动开发服务器
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+访问 http://localhost:3000
 
-Build the application for production:
+## 构建与部署
 
 ```bash
-# npm
+# 构建生产版本
 npm run build
 
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+# 本地预览
+npm run preview
 ```
 
-Locally preview production build:
+构建产物位于 `.output` 目录，可直接部署：
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+# 服务器上运行
+node .output/server/index.mjs
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+> **说明**: 项目已配置 `nitro.noExternals: true`，所有依赖内联打包，`.output` 目录无外部依赖，可直接迁移部署。
