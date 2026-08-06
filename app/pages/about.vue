@@ -2,7 +2,7 @@
   <div class="min-h-screen flex flex-col bg-gray-50">
     <!-- 头部导航 -->
     <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
-      <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
         <div class="flex flex-col">
           <h1 class="text-2xl font-bold text-gray-900 m-0">
             <NuxtLink to="/" class="no-underline text-inherit transition-colors duration-200 hover:text-emerald-600">小明的博客</NuxtLink>
@@ -21,7 +21,7 @@
 
     <!-- 主体内容区域 -->
     <main class="flex-1 py-8">
-      <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-[1fr_320px] gap-8">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-[1fr_320px] gap-8">
         <!-- 左侧：关于内容 -->
         <div class="min-w-0">
           <div class="bg-white rounded-lg shadow-sm overflow-hidden">
@@ -123,18 +123,8 @@
         </aside>
       </div>
     </main>
-
     <!-- 底部 -->
-    <footer class="bg-white border-t border-gray-200 py-8 mt-auto">
-      <div class="max-w-6xl mx-auto px-6 flex justify-between items-center max-md:flex-col max-md:gap-4 max-md:text-center">
-        <p class="text-sm text-gray-500 m-0">© 2024 小明的博客. All rights reserved.</p>
-        <div class="flex gap-6">
-          <a href="#" class="text-sm text-gray-500 no-underline transition-colors duration-200 hover:text-emerald-600">隐私政策</a>
-          <a href="#" class="text-sm text-gray-500 no-underline transition-colors duration-200 hover:text-emerald-600">使用条款</a>
-          <a href="#" class="text-sm text-gray-500 no-underline transition-colors duration-200 hover:text-emerald-600">联系我们</a>
-        </div>
-      </div>
-    </footer>
+    <Footer />
   </div>
 </template>
 

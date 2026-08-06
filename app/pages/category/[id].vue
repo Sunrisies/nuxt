@@ -196,16 +196,7 @@
     </main>
 
     <!-- 底部 -->
-    <footer class="bg-white border-t border-gray-200 py-8 mt-auto">
-      <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 text-center md:text-left">
-        <p class="text-sm text-gray-500">© 2024 小明的博客. All rights reserved.</p>
-        <div class="flex gap-6">
-          <a href="#" class="text-sm text-gray-500 no-underline hover:text-emerald-600 transition-colors duration-200">隐私政策</a>
-          <a href="#" class="text-sm text-gray-500 no-underline hover:text-emerald-600 transition-colors duration-200">使用条款</a>
-          <a href="#" class="text-sm text-gray-500 no-underline hover:text-emerald-600 transition-colors duration-200">联系我们</a>
-        </div>
-      </div>
-    </footer>
+    <Footer />
   </div>
 </template>
 
