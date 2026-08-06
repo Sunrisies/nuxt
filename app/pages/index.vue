@@ -1,7 +1,7 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-gray-50">
+  <div class="min-h-screen flex flex-col bg-gray-50 ">
     <!-- 头部导航 -->
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <!-- <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
       <div class="max-w-7xl mx-auto px-4 py-4 md:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0">
         <div class="flex flex-col items-center md:items-start text-center md:text-left">
           <h1 class="text-2xl font-bold text-gray-900">
@@ -49,39 +49,38 @@
           </NuxtLink>
         </nav>
       </div>
-    </header>
+    </header> -->
 
     <!-- 主体内容区域 -->
     <main class="flex-1 py-8">
-      <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_320px] gap-6 lg:gap-8">
+      <div
+        class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_320px] gap-6 lg:gap-8">
         <!-- 左侧：文章列表 -->
         <div class="min-w-0">
           <div class="flex flex-col gap-6">
-            <article
-              v-for="article in articles"
-              :key="article.id"
-              class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] overflow-hidden transition-all duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 max-[480px]:rounded-md"
-            >
+            <article v-for="article in articles" :key="article.id"
+              class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] overflow-hidden transition-all duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 max-[480px]:rounded-md">
               <NuxtLink :to="`/article/${article.id}`" class="block p-4 md:p-6 no-underline text-inherit group">
-                <div class="flex justify-between items-center mb-3 max-[480px]:flex-col max-[480px]:items-start max-[480px]:gap-2">
-                  <span class="inline-block py-1 px-3 bg-emerald-50 text-emerald-600 text-xs rounded-full border border-emerald-200">
+                <div
+                  class="flex justify-between items-center mb-3 max-[480px]:flex-col max-[480px]:items-start max-[480px]:gap-2">
+                  <span
+                    class="inline-block py-1 px-3 bg-emerald-50 text-emerald-600 text-xs rounded-full border border-emerald-200">
                     {{ getCategoryName(article.category) }}
                   </span>
                   <span class="text-xs text-gray-400">{{ article.createdAt }}</span>
                 </div>
-                <h2 class="text-lg md:text-xl font-semibold text-gray-900 mb-3 leading-snug group-hover:text-emerald-600 transition-colors duration-200">
+                <h2
+                  class="text-lg md:text-xl font-semibold text-gray-900 mb-3 leading-snug group-hover:text-emerald-600 transition-colors duration-200">
                   {{ article.title }}
                 </h2>
                 <p class="text-sm text-gray-500 leading-relaxed mb-4 line-clamp-2 max-md:line-clamp-3">
                   {{ article.excerpt }}
                 </p>
-                <div class="flex justify-between items-center pt-4 border-t border-gray-100 max-md:flex-col max-md:gap-3 max-md:items-start">
+                <div
+                  class="flex justify-between items-center pt-4 border-t border-gray-100 max-md:flex-col max-md:gap-3 max-md:items-start">
                   <div class="flex gap-2 flex-wrap">
-                    <span
-                      v-for="tag in article.tags.slice(0, 3)"
-                      :key="tag"
-                      class="inline-block py-0.5 px-2 bg-gray-100 text-gray-500 text-xs rounded"
-                    >
+                    <span v-for="tag in article.tags.slice(0, 3)" :key="tag"
+                      class="inline-block py-0.5 px-2 bg-gray-100 text-gray-500 text-xs rounded">
                       {{ tag }}
                     </span>
                   </div>
@@ -108,8 +107,7 @@
           <div class="mt-8 text-center">
             <button
               class="py-3 px-8 bg-white text-emerald-600 border-2 border-emerald-600 rounded-lg text-base font-medium cursor-pointer hover:bg-emerald-600 hover:text-white transition-all duration-200"
-              @click="loadMore"
-            >
+              @click="loadMore">
               加载更多文章
             </button>
           </div>
@@ -125,27 +123,16 @@
             <h3 class="text-xl font-semibold text-gray-900 mb-2">{{ user.name }}</h3>
             <p class="text-sm text-gray-500 leading-relaxed mb-4">{{ user.bio }}</p>
             <div class="flex justify-center gap-4">
-              <a
-                v-if="user.socialLinks.github"
-                :href="user.socialLinks.github"
-                target="_blank"
-                class="inline-block py-1.5 px-3 bg-gray-100 text-gray-600 no-underline text-xs rounded-md hover:bg-emerald-600 hover:text-white transition-all duration-200"
-              >
+              <a v-if="user.socialLinks.github" :href="user.socialLinks.github" target="_blank"
+                class="inline-block py-1.5 px-3 bg-gray-100 text-gray-600 no-underline text-xs rounded-md hover:bg-emerald-600 hover:text-white transition-all duration-200">
                 GitHub
               </a>
-              <a
-                v-if="user.socialLinks.twitter"
-                :href="user.socialLinks.twitter"
-                target="_blank"
-                class="inline-block py-1.5 px-3 bg-gray-100 text-gray-600 no-underline text-xs rounded-md hover:bg-emerald-600 hover:text-white transition-all duration-200"
-              >
+              <a v-if="user.socialLinks.twitter" :href="user.socialLinks.twitter" target="_blank"
+                class="inline-block py-1.5 px-3 bg-gray-100 text-gray-600 no-underline text-xs rounded-md hover:bg-emerald-600 hover:text-white transition-all duration-200">
                 Twitter
               </a>
-              <a
-                v-if="user.socialLinks.email"
-                :href="`mailto:${user.socialLinks.email}`"
-                class="inline-block py-1.5 px-3 bg-gray-100 text-gray-600 no-underline text-xs rounded-md hover:bg-emerald-600 hover:text-white transition-all duration-200"
-              >
+              <a v-if="user.socialLinks.email" :href="`mailto:${user.socialLinks.email}`"
+                class="inline-block py-1.5 px-3 bg-gray-100 text-gray-600 no-underline text-xs rounded-md hover:bg-emerald-600 hover:text-white transition-all duration-200">
                 邮箱
               </a>
             </div>
@@ -155,14 +142,11 @@
           <div class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6">
             <h3 class="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">文章分类</h3>
             <div class="flex flex-col gap-2">
-              <NuxtLink
-                v-for="category in categories"
-                :key="category.id"
-                :to="`/category/${category.id}`"
-                class="group flex justify-between items-center py-2 px-3 no-underline text-gray-700 rounded-md hover:bg-emerald-50 hover:text-emerald-600 transition-all duration-200"
-              >
+              <NuxtLink v-for="category in categories" :key="category.id" :to="`/category/${category.id}`"
+                class="group flex justify-between items-center py-2 px-3 no-underline text-gray-700 rounded-md hover:bg-emerald-50 hover:text-emerald-600 transition-all duration-200">
                 <span class="text-base">{{ category.name }}</span>
-                <span class="inline-block py-0.5 px-2 bg-gray-100 text-gray-500 text-xs rounded-full group-hover:bg-emerald-200 group-hover:text-emerald-600 transition-colors duration-200">
+                <span
+                  class="inline-block py-0.5 px-2 bg-gray-100 text-gray-500 text-xs rounded-full group-hover:bg-emerald-200 group-hover:text-emerald-600 transition-colors duration-200">
                   {{ category.count }}
                 </span>
               </NuxtLink>
@@ -173,11 +157,8 @@
           <div class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6">
             <h3 class="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">热门标签</h3>
             <div class="flex flex-wrap gap-2">
-              <span
-                v-for="tag in tags"
-                :key="tag.id"
-                class="inline-block py-1 px-3 bg-gray-100 text-gray-600 text-xs rounded-full cursor-pointer hover:bg-emerald-600 hover:text-white transition-all duration-200"
-              >
+              <span v-for="tag in tags" :key="tag.id"
+                class="inline-block py-1 px-3 bg-gray-100 text-gray-600 text-xs rounded-full cursor-pointer hover:bg-emerald-600 hover:text-white transition-all duration-200">
                 {{ tag.name }}
               </span>
             </div>
@@ -186,8 +167,6 @@
       </div>
     </main>
 
-    <!-- 底部 -->
-    <Footer />
   </div>
 </template>
 
