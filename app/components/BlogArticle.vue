@@ -1,5 +1,5 @@
 <template>
-  <article class="bg-white rounded-lg shadow-sm overflow-hidden">
+  <article class="bg-white rounded-lg shadow-sm overflow-hidden ring-1 ring-gray-200">
     <!-- 文章头部 -->
     <header class="px-8 pt-8 pb-6 border-b border-gray-200">
       <h1 class="text-3xl font-bold text-gray-800 leading-tight mb-4">{{ article.title }}</h1>
@@ -22,7 +22,8 @@
         </span>
       </div>
       <div class="flex flex-wrap gap-2">
-        <span v-for="tag in article.tags" :key="tag" class="inline-block px-3 py-1 bg-emerald-50 text-emerald-600 text-xs rounded-full border border-emerald-200">
+        <span v-for="tag in article.tags" :key="tag"
+          class="inline-block px-3 py-1 bg-emerald-50 text-emerald-600 text-xs rounded-full border border-emerald-200">
           {{ tag }}
         </span>
       </div>
@@ -36,11 +37,14 @@
     <!-- 文章底部 -->
     <footer class="px-8 pt-6 pb-8 border-t border-gray-200">
       <div class="flex gap-6 mb-8">
-        <button class="flex items-center gap-2 px-5 py-3 bg-gray-50 border border-gray-200 rounded-lg cursor-pointer transition-all duration-200 hover:bg-emerald-50 hover:border-emerald-200" @click="handleLike">
+        <button
+          class="flex items-center gap-2 px-5 py-3 bg-gray-50 border border-gray-200 rounded-lg cursor-pointer transition-all duration-200 hover:bg-emerald-50 hover:border-emerald-200"
+          @click="handleLike">
           <Heart class="text-xl" :size="20" />
           <span class="text-sm text-gray-600 font-medium">{{ article.likeCount }}</span>
         </button>
-        <button class="flex items-center gap-2 px-5 py-3 bg-gray-50 border border-gray-200 rounded-lg cursor-pointer transition-all duration-200 hover:bg-emerald-50 hover:border-emerald-200">
+        <button
+          class="flex items-center gap-2 px-5 py-3 bg-gray-50 border border-gray-200 rounded-lg cursor-pointer transition-all duration-200 hover:bg-emerald-50 hover:border-emerald-200">
           <MessageCircle class="text-xl" :size="20" />
           <span class="text-sm text-gray-600 font-medium">{{ article.commentCount }}</span>
         </button>
@@ -50,9 +54,13 @@
       <div class="bg-gray-50 rounded-lg p-6">
         <h3 class="text-lg font-semibold text-gray-800 mb-4">相关文章推荐</h3>
         <ul class="list-none p-0 m-0">
-          <li v-for="related in relatedArticles" :key="related.id" class="mb-3 pb-3 border-b border-gray-200 last:mb-0 last:pb-0 last:border-b-0">
-            <NuxtLink :to="`/article/${related.id}`" class="block no-underline transition-all duration-200 hover:translate-x-1">
-              <span class="block text-base text-gray-700 font-medium leading-snug transition-colors duration-200 hover:text-emerald-600">{{ related.title }}</span>
+          <li v-for="related in relatedArticles" :key="related.id"
+            class="mb-3 pb-3 border-b border-gray-200 last:mb-0 last:pb-0 last:border-b-0">
+            <NuxtLink :to="`/article/${related.id}`"
+              class="block no-underline transition-all duration-200 hover:translate-x-1">
+              <span
+                class="block text-base text-gray-700 font-medium leading-snug transition-colors duration-200 hover:text-emerald-600">{{
+                related.title }}</span>
               <span class="block text-xs text-gray-400 mt-1">{{ related.readTime }} 分钟阅读</span>
             </NuxtLink>
           </li>
