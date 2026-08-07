@@ -1,7 +1,9 @@
 <template>
-    <div>
+    <div class="min-h-screen flex flex-col">
         <BlogHeader />
-        <slot />
+        <main class="flex-1">
+            <slot />
+        </main>
         <!-- 底部 -->
         <Footer />
     </div>

@@ -23,10 +23,10 @@
             </div>
         </template>
 
-        <template #default>
-            <UNavigationMenu :items="links" />
+        <UNavigationMenu :items="links" />
+        <template #body>
+            <UNavigationMenu :items="links" orientation="vertical" class="-mx-2.5" />
         </template>
-
         <!-- 移除 #right 插槽，博客不需要颜色切换和 GitHub 按钮 -->
     </UHeader>
 

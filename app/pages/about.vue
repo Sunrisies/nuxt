@@ -4,7 +4,7 @@
     <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-[1fr_320px] gap-8">
       <!-- 左侧：关于内容 -->
       <div class="min-w-0">
-        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden ring-1 ring-gray-200">
           <div
             class="flex gap-8 p-8 bg-gradient-to-br from-emerald-50 to-emerald-100 max-md:flex-col max-md:items-center max-md:text-center max-md:p-6">
             <div
@@ -97,7 +97,7 @@
       <!-- 右侧：侧边栏（PC和平板显示，移动端隐藏） -->
       <aside class="hidden md:flex flex-col gap-6">
         <!-- 最新文章 -->
-        <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="bg-white rounded-lg shadow-sm p-6 ring-1 ring-gray-200">
           <h3 class="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">最新文章</h3>
           <ul class="list-none p-0 m-0">
             <li v-for="article in recentArticles" :key="article.id"
@@ -105,7 +105,7 @@
               <NuxtLink :to="`/article/${article.id}`" class="block no-underline">
                 <span
                   class="block text-sm text-gray-700 leading-snug transition-colors duration-200 hover:text-emerald-600">{{
-                  article.title }}</span>
+                    article.title }}</span>
                 <span class="block text-xs text-gray-400 mt-1">{{ article.createdAt }}</span>
               </NuxtLink>
             </li>
@@ -113,14 +113,14 @@
         </div>
 
         <!-- 分类标签 -->
-        <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="bg-white rounded-lg shadow-sm p-6 ring-1 ring-gray-200">
           <h3 class="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">文章分类</h3>
           <div class="flex flex-col gap-2">
             <NuxtLink v-for="category in categories" :key="category.id" :to="`/category/${category.id}`"
               class="flex justify-between items-center px-3 py-2 no-underline text-gray-700 rounded-md transition-all duration-200 hover:bg-emerald-50 hover:text-emerald-600">
               <span class="text-sm">{{ category.name }}</span>
               <span class="inline-block px-2 py-0.5 bg-gray-100 text-gray-500 text-xs rounded-full">{{ category.count
-                }}</span>
+              }}</span>
             </NuxtLink>
           </div>
         </div>

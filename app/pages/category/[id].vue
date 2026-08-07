@@ -2,19 +2,20 @@
   <!-- 主体内容区域 -->
   <main class="flex-1 py-8">
     <div
-      class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_320px] gap-6 lg:gap-8">
+      class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_320px] gap-6 lg:gap-8 ">
       <!-- 左侧：文章列表 -->
       <div class="min-w-0">
         <!-- 分类头部 -->
-        <div class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6 lg:px-8 lg:py-6 mb-6 max-md:p-4">
+        <div
+          class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6 lg:px-8 lg:py-6 mb-6 max-md:p-4 ring-1 ring-gray-200">
           <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-2 max-md:text-xl">{{ categoryName }}</h2>
           <p class="text-[0.9375rem] text-gray-500">{{ categoryDescription }}</p>
         </div>
 
         <!-- 文章列表 -->
-        <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-6 ">
           <article v-for="article in filteredArticles" :key="article.id"
-            class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] overflow-hidden transition-all duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 max-[480px]:rounded-md">
+            class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] overflow-hidden transition-all duration-200 hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)] hover:-translate-y-0.5 max-[480px]:rounded-md ring-1 ring-gray-200">
             <NuxtLink :to="`/article/${article.id}`"
               class="block p-4 lg:p-6 no-underline text-inherit group max-md:p-4">
               <div
@@ -62,7 +63,7 @@
 
         <!-- 空状态 -->
         <div v-if="filteredArticles.length === 0"
-          class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-12 text-center">
+          class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-12 text-center ring-1 ring-gray-200">
           <p class="text-lg text-gray-500 mb-4">暂无文章</p>
           <NuxtLink to="/"
             class="inline-block py-2 px-6 bg-emerald-600 text-white no-underline rounded-md text-[0.9375rem] hover:bg-emerald-700 transition-colors duration-200">
@@ -74,7 +75,7 @@
       <!-- 右侧：侧边栏（移动端隐藏） -->
       <aside class="hidden md:flex flex-col gap-6">
         <!-- 个人信息卡片 -->
-        <div class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6 text-center">
+        <div class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6 text-center ring-1 ring-gray-200">
           <div class="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden border-[3px] border-emerald-50">
             <img :src="user.avatar" :alt="user.name" class="w-full h-full object-cover" />
           </div>
@@ -97,7 +98,7 @@
         </div>
 
         <!-- 分类标签 -->
-        <div class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6">
+        <div class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6 ring-1 ring-gray-200">
           <h3 class="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">文章分类</h3>
           <div class="flex flex-col gap-2">
             <NuxtLink v-for="cat in categories" :key="cat.id" :to="`/category/${cat.id}`"
@@ -114,7 +115,7 @@
         </div>
 
         <!-- 标签云 -->
-        <div class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6">
+        <div class="bg-white rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.1)] p-6 ring-1 ring-gray-200">
           <h3 class="text-lg font-semibold text-gray-900 mb-4 pb-2 border-b-2 border-gray-200">热门标签</h3>
           <div class="flex flex-wrap gap-2">
             <span v-for="tag in tags" :key="tag.id"
