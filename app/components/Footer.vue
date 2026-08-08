@@ -4,18 +4,15 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 const items: NavigationMenuItem[] = [
     {
         label: '隐私政策',
-        to: 'https://xxxx',
-        target: '_blank'
+        to: '/privacy'
     },
     {
         label: '使用条款',
-        to: 'https://xxxx',
-        target: '_blank'
+        to: '/terms'
     },
     {
         label: '联系我们',
-        to: 'https://xxxx',
-        target: '_blank'
+        to: '/contact'
     }
 ]
 </script>
