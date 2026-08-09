@@ -653,32 +653,72 @@ export const mockArticles: Article[] = [
   },
 ]
 
-// 生成 slug ID（与 MDC 渲染的标题 ID 保持一致）
+// 生成 slug ID（与 comark 渲染的标题 ID 保持一致）
 function slugify(text: string): string {
-  return text
+  let slug = text
     .toLowerCase()
+    .trim()
     .replace(/\s+/g, '-')
-    .replace(/[^\w\u4e00-\u9fff-]/g, '')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
+    .replace(/[^\w-]+/g, '') // 移除非单词字符（中文也会被移除）
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+|-+$/g, '')
+  if (/^\d/.test(slug)) {
+    slug = '_' + slug
+  }
+  return slug
 }
 
-// 生成文章目录
+// 生成唯一 slug（模拟 comark 的层级 id 生成）
+function uniqueSlug(
+  slug: string,
+  level: number,
+  headingStack: { level: number, id: string }[],
+  slugCounts: Map<string, number>
+): string {
+  // 弹出同级或更深级的标题
+  while (headingStack.length > 0 && headingStack[headingStack.length - 1]!.level >= level) {
+    headingStack.pop()
+  }
+  // 使用父级 id 作为前缀（h1 不为子标题添加前缀）
+  if (headingStack.length > 0) {
+    const parent = headingStack[headingStack.length - 1]!
+    if (parent.level >= 2) {
+      slug = parent.id + '-' + slug
+    }
+  }
+  // 推入栈中
+  headingStack.push({ level, id: slug })
+  // 处理重复 slug
+  const count = slugCounts.get(slug) ?? 0
+  slugCounts.set(slug, count + 1)
+  return count === 0 ? slug : `${slug}-${count}`
+}
+
+// 生成文章目录（模拟 comark 的层级 id 生成）
 export function generateTableOfContents(articleId: string): TableOfContent[] {
   const article = mockArticles.find(a => a.id === articleId)
   if (!article) return []
 
   const lines = article.content.split('\n')
   const toc: TableOfContent[] = []
+  const slugCounts = new Map<string, number>()
+  const headingStack: { level: number, id: string }[] = []
   let currentH2: TableOfContent | null = null
 
   lines.forEach((line) => {
+    const h1Match = line.match(/^# (.+)/)
     const h2Match = line.match(/^## (.+)/)
     const h3Match = line.match(/^### (.+)/)
 
-    if (h2Match) {
+    if (h1Match) {
+      // h1 不加入目录，但会进入 headingStack
+      const slug = uniqueSlug(slugify(h1Match[1]!), 1, headingStack, slugCounts)
+      headingStack[headingStack.length - 1]!.id = slug
+    } else if (h2Match) {
+      const slug = uniqueSlug(slugify(h2Match[1]!), 2, headingStack, slugCounts)
+      headingStack[headingStack.length - 1]!.id = slug
       const item: TableOfContent = {
-        id: slugify(h2Match[1]!),
+        id: slug,
         title: h2Match[1]!,
         level: 2,
         children: [],
@@ -686,8 +726,10 @@ export function generateTableOfContents(articleId: string): TableOfContent[] {
       toc.push(item)
       currentH2 = item
     } else if (h3Match && currentH2) {
+      const slug = uniqueSlug(slugify(h3Match[1]!), 3, headingStack, slugCounts)
+      headingStack[headingStack.length - 1]!.id = slug
       currentH2.children?.push({
-        id: slugify(h3Match[1]!),
+        id: slug,
         title: h3Match[1]!,
         level: 3,
       })

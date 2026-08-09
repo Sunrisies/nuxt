@@ -31,7 +31,7 @@
 
     <!-- 文章内容 -->
     <div class="px-8 py-6 leading-relaxed text-gray-700">
-      <MDC :value="article.content" />
+      <Markdown :value="article.content" :options="{ autoUnwrap: true, autoClose: true }" />
     </div>
 
     <!-- 文章底部 -->
@@ -60,7 +60,7 @@
               class="block no-underline transition-all duration-200 hover:translate-x-1">
               <span
                 class="block text-base text-gray-700 font-medium leading-snug transition-colors duration-200 hover:text-emerald-600">{{
-                related.title }}</span>
+                  related.title }}</span>
               <span class="block text-xs text-gray-400 mt-1">{{ related.readTime }} 分钟阅读</span>
             </NuxtLink>
           </li>

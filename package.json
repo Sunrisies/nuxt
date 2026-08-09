@@ -11,9 +11,9 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@comark/nuxt": "^0.6.2",
     "@nuxt/fonts": "0.14.0",
     "@nuxt/ui": "^4.10.0",
-    "@nuxtjs/mdc": "^0.22.2",
     "lucide-vue-next": "^1.0.0",
     "nuxt": "^4.5.2",
     "tailwindcss": "^4.3.3",

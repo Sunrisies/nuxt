@@ -1,6 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui', '@nuxt/fonts', '@nuxtjs/mdc'],
+  modules: [
+    '@nuxt/ui',
+    '@nuxt/fonts',
+    '@comark/nuxt',
+  ],
   css: ['~/assets/css/main.css'],
   fonts: {
     families: [
