@@ -4,6 +4,7 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxt/fonts',
     '@comark/nuxt',
+    '@nuxt/content'
   ],
   css: ['~/assets/css/main.css'],
   fonts: {
