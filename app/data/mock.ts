@@ -712,13 +712,13 @@ export function generateTableOfContents(articleId: string): TableOfContent[] {
 
     if (h1Match) {
       // h1 不加入目录，但会进入 headingStack
-      const slug = uniqueSlug(slugify(h1Match[1]!), 1, headingStack, slugCounts)
-      headingStack[headingStack.length - 1]!.id = slug
+      uniqueSlug(slugify(h1Match[1]!), 1, headingStack, slugCounts)
     } else if (h2Match) {
-      const slug = uniqueSlug(slugify(h2Match[1]!), 2, headingStack, slugCounts)
-      headingStack[headingStack.length - 1]!.id = slug
+      const id = uniqueSlug(slugify(h2Match[1]!), 2, headingStack, slugCounts)
+      // 跳过 id 为空的标题
+      if (!id) return
       const item: TableOfContent = {
-        id: slug,
+        id,
         title: h2Match[1]!,
         level: 2,
         children: [],
@@ -726,10 +726,11 @@ export function generateTableOfContents(articleId: string): TableOfContent[] {
       toc.push(item)
       currentH2 = item
     } else if (h3Match && currentH2) {
-      const slug = uniqueSlug(slugify(h3Match[1]!), 3, headingStack, slugCounts)
-      headingStack[headingStack.length - 1]!.id = slug
+      const id = uniqueSlug(slugify(h3Match[1]!), 3, headingStack, slugCounts)
+      // 跳过 id 为空的标题
+      if (!id) return
       currentH2.children?.push({
-        id: slug,
+        id,
         title: h3Match[1]!,
         level: 3,
       })
