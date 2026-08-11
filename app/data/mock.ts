@@ -106,9 +106,9 @@ TypeScript 支持更友好，类型推断更加准确。
 ### 更灵活的代码复用
 通过自定义组合函数，我们可以轻松实现逻辑复用。
 
-## 基础用法
+## 基础用法{#basics}
 
-### ref 和 reactive
+### ref 和 reactive{#ref-reactive}
 
 \`\`\`typescript
 import { ref, reactive } from 'vue'
@@ -123,7 +123,7 @@ const state = reactive({
 })
 \`\`\`
 
-### computed 计算属性
+### computed 计算属性{#computed}
 
 \`\`\`typescript
 import { computed } from 'vue'
@@ -131,7 +131,7 @@ import { computed } from 'vue'
 const doubleCount = computed(() => count.value * 2)
 \`\`\`
 
-### watch 侦听器
+### watch 侦听器{#watch}
 
 \`\`\`typescript
 import { watch } from 'vue'
@@ -141,7 +141,7 @@ watch(count, (newVal, oldVal) => {
 })
 \`\`\`
 
-## 生命周期钩子
+## 生命周期钩子{#lifecycle}
 
 组合式 API 中的生命周期钩子以 on 开头：
 
@@ -157,7 +157,7 @@ onUnmounted(() => {
 })
 \`\`\`
 
-## 自定义组合函数
+## 自定义组合函数{#composables}
 
 我们可以将相关的逻辑提取到独立的组合函数中：
 
@@ -180,13 +180,13 @@ export function useCounter(initialValue = 0) {
 }
 \`\`\`
 
-## 最佳实践
+## 最佳实践{#best-practices}
 
 1. **保持组合函数小而专注**：每个函数只处理一个相关的功能
 2. **使用有意义的命名**：组合函数应该以 use 开头
 3. **避免过度抽象**：不要为了抽象而抽象
 
-## 总结
+## 总结{#summary}
 
 Vue 3 的组合式 API 提供了更灵活、更强大的方式来组织组件逻辑。通过合理使用 ref、reactive、computed 和 watch，我们可以构建出更清晰、更易维护的 Vue 应用。
 
@@ -686,6 +686,12 @@ function uniqueSlug(
       slug = parent.id + '-' + slug
     }
   }
+  // 如果 slug 为空，生成一个默认值
+  if (!slug) {
+    const count = slugCounts.get('__empty_' + level) ?? 0
+    slugCounts.set('__empty_' + level, count + 1)
+    slug = 'heading-' + level + '-' + count
+  }
   // 推入栈中
   headingStack.push({ level, id: slug })
   // 处理重复 slug
@@ -698,41 +704,69 @@ function uniqueSlug(
 export function generateTableOfContents(articleId: string): TableOfContent[] {
   const article = mockArticles.find(a => a.id === articleId)
   if (!article) return []
-  const lines = article.content.split('\n')
-  console.log(lines, 'article')
 
+  const lines = article.content.split('\n')
   const toc: TableOfContent[] = []
   const slugCounts = new Map<string, number>()
   const headingStack: { level: number, id: string }[] = []
   let currentH2: TableOfContent | null = null
 
   lines.forEach((line) => {
-    const h1Match = line.match(/^# (.+)/)
-    const h2Match = line.match(/^## (.+)/)
-    const h3Match = line.match(/^### (.+)/)
+    const h1Match = line.match(/^# (.+?)(?:\{#([^}]+)\})?\s*$/)
+    const h2Match = line.match(/^## (.+?)(?:\{#([^}]+)\})?\s*$/)
+    const h3Match = line.match(/^### (.+?)(?:\{#([^}]+)\})?\s*$/)
 
     if (h1Match) {
+      const text = h1Match[1]!
+      const customId = h1Match[2]
       // h1 不加入目录，但会进入 headingStack
-      uniqueSlug(slugify(h1Match[1]!), 1, headingStack, slugCounts)
+      if (customId) {
+        headingStack.push({ level: 1, id: customId })
+        slugCounts.set(customId, 1)
+      } else {
+        uniqueSlug(slugify(text), 1, headingStack, slugCounts)
+      }
     } else if (h2Match) {
-      const id = uniqueSlug(slugify(h2Match[1]!), 2, headingStack, slugCounts)
-      // 跳过 id 为空的标题
-      if (!id) return
+      const text = h2Match[1]!
+      const customId = h2Match[2]
+      let id: string
+      if (customId) {
+        id = customId
+        // 弹出同级或更深级的标题
+        while (headingStack.length > 0 && headingStack[headingStack.length - 1]!.level >= 2) {
+          headingStack.pop()
+        }
+        headingStack.push({ level: 2, id })
+        slugCounts.set(id, 1)
+      } else {
+        id = uniqueSlug(slugify(text), 2, headingStack, slugCounts)
+      }
       const item: TableOfContent = {
         id,
-        title: h2Match[1]!,
+        title: text,
         level: 2,
         children: [],
       }
       toc.push(item)
       currentH2 = item
     } else if (h3Match && currentH2) {
-      const id = uniqueSlug(slugify(h3Match[1]!), 3, headingStack, slugCounts)
-      // 跳过 id 为空的标题
-      if (!id) return
+      const text = h3Match[1]!
+      const customId = h3Match[2]
+      let id: string
+      if (customId) {
+        id = customId
+        // 弹出同级或更深级的标题
+        while (headingStack.length > 0 && headingStack[headingStack.length - 1]!.level >= 3) {
+          headingStack.pop()
+        }
+        headingStack.push({ level: 3, id })
+        slugCounts.set(id, 1)
+      } else {
+        id = uniqueSlug(slugify(text), 3, headingStack, slugCounts)
+      }
       currentH2.children?.push({
         id,
-        title: h3Match[1]!,
+        title: text,
         level: 3,
       })
     }

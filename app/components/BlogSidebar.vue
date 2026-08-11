@@ -1,8 +1,9 @@
 <template>
   <aside class="py-2 px-6 bg-white w-[20rem] rounded-lg shadow-md ring-1 ring-gray-200 fixed">
     <!-- 文章目录 -->
-    <div class="border-b border-gray-200 pb-6">
-      <UContentToc highlight highlight-color="primary" highlight-variant="circuit" :links="tocLinks" />
+    <div class="border-b border-gray-200 pb-6 ">
+      <UContentToc highlight highlight-color="primary" highlight-variant="circuit" :links="tocLinks" title="目录"
+        class="h-[15.5rem]" />
     </div>
 
     <!-- 热门文章 -->
@@ -61,7 +62,7 @@ const tocLinks = computed<ContentTocLink[]>(() => {
     })),
   }))
 })
-
+console.log(tocLinks, 'tocLinks')
 const popularArticles = getPopularArticles(3)
 const categories = mockCategories
 </script>
