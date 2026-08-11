@@ -698,8 +698,9 @@ function uniqueSlug(
 export function generateTableOfContents(articleId: string): TableOfContent[] {
   const article = mockArticles.find(a => a.id === articleId)
   if (!article) return []
-
   const lines = article.content.split('\n')
+  console.log(lines, 'article')
+
   const toc: TableOfContent[] = []
   const slugCounts = new Map<string, number>()
   const headingStack: { level: number, id: string }[] = []

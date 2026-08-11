@@ -10,10 +10,10 @@
 
       <!-- 右侧：侧边栏（移动端隐藏） -->
       <aside class="hidden md:flex flex-col gap-6 self-start">
-        <!-- <BlogSidebar :article-id="articleId" />
-          -->
-        <BlogDoc>
-        </BlogDoc>
+        <BlogSidebar :article-id="articleId" />
+
+        <!-- <BlogDoc>
+        </BlogDoc> -->
       </aside>
     </div>
   </main>
