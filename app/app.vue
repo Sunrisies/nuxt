@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-// 使用 Nuxt 的页面系统
+// layout 由各页面的 definePageMeta 控制
 </script>
 
 <style>

@@ -22,6 +22,14 @@ export default defineNuxtConfig({
   nitro: {
     noExternals: true,
   },
+  // 路由规则：web 端 SSR，admin 端静态/SPA
+  routeRules: {
+    '/admin/**': { ssr: false },
+  },
+  // 禁用预渲染，避免 Nuxt 4 构建问题
+  prerender: {
+    routes: [],
+  },
   compatibilityDate: 'latest',
   devtools: { enabled: true },
 })

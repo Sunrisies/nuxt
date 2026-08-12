@@ -1,8 +1,5 @@
 <template>
-    <div>
-        管理端
-    </div>
-    <div>
-        <slot />
-    </div>
+  <div class="min-h-screen bg-gray-50">
+    <slot />
+  </div>
 </template>
