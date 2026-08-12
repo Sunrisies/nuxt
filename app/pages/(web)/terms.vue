@@ -6,7 +6,7 @@
 
                 <div class="prose prose-gray max-w-none">
                     <p class="text-gray-600 mb-6">
-                        最后更新日期：{{ new Date().toLocaleDateString('zh-CN') }}
+                        最后更新日期：{{ formatDate(new Date().toISOString()) }}
                     </p>
 
                     <section class="mb-8">

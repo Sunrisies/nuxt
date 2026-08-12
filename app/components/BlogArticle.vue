@@ -6,7 +6,7 @@
       <div class="flex flex-wrap gap-6 mb-4">
         <span class="flex items-center gap-2 text-sm text-gray-500">
           <Calendar class="text-base" :size="16" />
-          {{ article.createdAt }}
+          {{ formatDate(article.createdAt) }}
         </span>
         <span class="flex items-center gap-2 text-sm text-gray-500">
           <User class="text-base" :size="16" />
@@ -71,38 +71,55 @@
 </template>
 
 <script setup lang="ts">
-import { mockArticles, getRelatedArticles } from '~/data/mock'
+import { getRelatedArticles } from '~/data/mock'
 import { Calendar, User, Clock, Eye, Heart, MessageCircle } from 'lucide-vue-next'
 
 interface Props {
   articleId?: string
+  article?: any
+  isLoading?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   articleId: '1',
+  article: () => ({}),
+  isLoading: false,
 })
 
-const article = computed(() => mockArticles.find(a => a.id === props.articleId) || mockArticles[0])
-const relatedArticles = computed(() => getRelatedArticles(props.articleId, 3))
+const relatedArticles = ref<any[]>([])
+
+// 加载相关文章
+function loadRelatedArticles() {
+  if (props.article?.id) {
+    relatedArticles.value = getRelatedArticles(props.article.id)
+  }
+}
 
 function handleLike() {
-  article.value.likeCount++
+  if (props.article) {
+    props.article.likeCount++
+  }
 }
+
+watch(() => props.article, loadRelatedArticles, { immediate: true })
 </script>
 
 <style scoped>
 @reference "tailwindcss";
 
-.article-content :deep(h1) {
+:deep(h1) {
   @apply text-3xl font-bold text-gray-800 mt-8 mb-4;
+  scroll-margin-top: 5rem;
 }
 
-.article-content :deep(h2) {
+:deep(h2) {
   @apply text-2xl font-semibold text-gray-800 mt-8 mb-4 pb-2 border-b-2 border-gray-200;
+  scroll-margin-top: 5rem;
 }
 
-.article-content :deep(h3) {
+:deep(h3) {
   @apply text-xl font-semibold text-gray-700 mt-6 mb-3;
+  scroll-margin-top: 5rem;
 }
 
 .article-content :deep(p) {

@@ -106,7 +106,7 @@
                 <span
                   class="block text-sm text-gray-700 leading-snug transition-colors duration-200 hover:text-emerald-600">{{
                     article.title }}</span>
-                <span class="block text-xs text-gray-400 mt-1">{{ article.createdAt }}</span>
+                <span class="block text-xs text-gray-400 mt-1">{{ formatDate(article.createdAt) }}</span>
               </NuxtLink>
             </li>
           </ul>

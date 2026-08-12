@@ -24,7 +24,7 @@
                   class="inline-block py-1 px-3 bg-emerald-50 text-emerald-600 text-xs rounded-full border border-emerald-200">
                   {{ getCategoryName(article.category) }}
                 </span>
-                <span class="text-xs text-gray-400">{{ article.createdAt }}</span>
+                <span class="text-xs text-gray-400">{{ formatDate(article.createdAt) }}</span>
               </div>
               <h3
                 class="text-lg lg:text-[1.375rem] font-semibold text-gray-900 mb-3 leading-snug group-hover:text-emerald-600 transition-colors duration-200 max-md:text-lg">

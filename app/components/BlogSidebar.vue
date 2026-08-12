@@ -1,9 +1,35 @@
 <template>
   <aside class="py-2 px-6 bg-white w-[20rem] rounded-lg shadow-md ring-1 ring-gray-200 fixed">
     <!-- 文章目录 -->
-    <div class="border-b border-gray-200 pb-6 ">
-      <UContentToc highlight highlight-color="primary" highlight-variant="circuit" :links="tocLinks" title="目录"
-        class="h-[15.5rem]" />
+    <div class="border-b border-gray-200 pb-6">
+      <p class="text-sm font-semibold text-gray-800 mb-3">目录</p>
+      <nav v-if="tocLinks.length" class="relative">
+        <!-- 左侧边框线 -->
+        <div class="absolute start-0 top-0 bottom-0 w-px bg-gray-200"></div>
+        <!-- 激活指示器 -->
+        <div class="absolute start-0 top-0 w-0.5 bg-emerald-500 rounded-full transition-all duration-200 ease-out"
+          :style="indicatorStyle"></div>
+        
+        <ul class="ps-4 min-w-0">
+          <template v-for="link in tocLinks" :key="link.id">
+            <li class="min-w-0">
+              <a :href="`#${link.id}`" @click.prevent="scrollTo(link.id)"
+                class="block py-1.5 text-sm transition-colors cursor-pointer"
+                :class="activeId === link.id ? 'text-emerald-600 font-medium' : 'text-gray-500 hover:text-gray-700'">
+                {{ link.text }}
+              </a>
+            </li>
+            <li v-for="child in link.children" :key="child.id" class="min-w-0">
+              <a :href="`#${child.id}`" @click.prevent="scrollTo(child.id)"
+                class="block py-1.5 pl-4 text-sm transition-colors cursor-pointer"
+                :class="activeId === child.id ? 'text-emerald-600 font-medium' : 'text-gray-400 hover:text-gray-600'">
+                {{ child.text }}
+              </a>
+            </li>
+          </template>
+        </ul>
+      </nav>
+      <p v-else class="text-sm text-gray-400">暂无目录</p>
     </div>
 
     <!-- 热门文章 -->
@@ -37,32 +63,143 @@
 </template>
 
 <script setup lang="ts">
-import type { ContentTocLink } from '@nuxt/ui'
-import { mockCategories, getPopularArticles, generateTableOfContents } from '~/data/mock'
+import { parseMarkdown } from 'comark'
+import { mockCategories, getPopularArticles } from '~/data/mock'
+
+interface TocLink {
+  id: string
+  text: string
+  children?: TocLink[]
+}
 
 interface Props {
   articleId?: string
+  content?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   articleId: '1',
+  content: '',
 })
 
-// 转换目录数据格式以匹配 ContentTocLink 接口
-const tocLinks = computed<ContentTocLink[]>(() => {
-  const toc = generateTableOfContents(props.articleId)
-  return toc.map(item => ({
-    id: item.id,
-    depth: item.level,
-    text: item.title,
-    children: item.children?.map(child => ({
-      id: child.id,
-      depth: child.level,
-      text: child.title,
-    })),
-  }))
+// 使用 comark 解析内容获取 TOC
+const tocLinks = ref<TocLink[]>([])
+const activeId = ref('')
+
+const linkHeight = 32 // 每个链接的高度 (py-1.5 = 6px*2 + 20px text)
+
+// 扁平化链接列表
+const flatLinks = computed(() => {
+  const result: { id: string; level: number }[] = []
+  tocLinks.value.forEach(link => {
+    result.push({ id: link.id, level: 0 })
+    link.children?.forEach(child => {
+      result.push({ id: child.id, level: 1 })
+    })
+  })
+  return result
 })
-console.log(tocLinks, 'tocLinks')
+
+// 计算指示器位置
+const indicatorStyle = computed(() => {
+  const index = flatLinks.value.findIndex(l => l.id === activeId.value)
+  if (index < 0) return { display: 'none' }
+  
+  return {
+    height: `${linkHeight}px`,
+    transform: `translateY(${index * linkHeight}px)`,
+  }
+})
+
+function scrollTo(id: string) {
+  const el = document.getElementById(id)
+  if (el) {
+    const headerHeight = 80 // 5rem
+    const top = el.getBoundingClientRect().top + window.scrollY - headerHeight
+    window.scrollTo({ top, behavior: 'smooth' })
+    activeId.value = id
+  }
+}
+
+// 监听滚动，更新高亮
+function updateActiveHeading() {
+  const headerHeight = 100
+  
+  for (let i = flatLinks.value.length - 1; i >= 0; i--) {
+    const el = document.getElementById(flatLinks.value[i].id)
+    if (el) {
+      const rect = el.getBoundingClientRect()
+      if (rect.top <= headerHeight) {
+        activeId.value = flatLinks.value[i].id
+        return
+      }
+    }
+  }
+  
+  if (flatLinks.value.length) {
+    activeId.value = flatLinks.value[0].id
+  }
+}
+
+async function parseToc() {
+  if (!props.content) {
+    tocLinks.value = []
+    return
+  }
+  
+  try {
+    const result = await parseMarkdown(props.content)
+    const nodes = result.nodes || []
+    
+    // 从 nodes 中提取标题信息
+    const toc: TocLink[] = []
+    let currentH2: TocLink | null = null
+    
+    for (const node of nodes) {
+      if (!Array.isArray(node)) continue
+      
+      const [tag, props] = node
+      if (!tag || !props?.id) continue
+      
+      if (tag === 'h2') {
+        currentH2 = {
+          id: props.id,
+          text: node[2] as string || '',
+          children: [],
+        }
+        toc.push(currentH2)
+      } else if (tag === 'h3' && currentH2) {
+        currentH2.children?.push({
+          id: props.id,
+          text: node[2] as string || '',
+        })
+      }
+    }
+    
+    tocLinks.value = toc
+    
+    // 初始化高亮
+    if (toc.length) {
+      activeId.value = toc[0].id
+    }
+  } catch (error) {
+    console.error('解析目录失败:', error)
+  }
+}
+
+watch(() => props.content, parseToc, { immediate: true })
+
+onMounted(() => {
+  if (props.content) {
+    parseToc()
+  }
+  window.addEventListener('scroll', updateActiveHeading, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateActiveHeading)
+})
+
 const popularArticles = getPopularArticles(3)
 const categories = mockCategories
 </script>

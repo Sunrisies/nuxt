@@ -21,6 +21,9 @@ export default defineNuxtConfig({
   },
   nitro: {
     noExternals: true,
+    externals: {
+      inline: ['better-sqlite3']
+    }
   },
   // 路由规则：web 端 SSR，admin 端静态/SPA
   routeRules: {

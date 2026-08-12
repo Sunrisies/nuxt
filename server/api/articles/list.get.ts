@@ -3,6 +3,9 @@ import { join } from 'node:path'
 import { existsSync } from 'node:fs'
 
 export default defineEventHandler(async (event) => {
+  const query = getQuery(event)
+  const articleId = query.id as string | undefined
+
   const contentDir = join(process.cwd(), 'content', 'articles')
 
   if (!existsSync(contentDir)) {
@@ -28,25 +31,49 @@ export default defineEventHandler(async (event) => {
           if (colonIndex > 0) {
             const key = line.substring(0, colonIndex).trim()
             let value = line.substring(colonIndex + 1).trim()
-            // 去除引号
             value = value.replace(/^["']|["']$/g, '')
             frontmatter[key] = value
           }
         }
       }
 
-      // 提取正文（去掉 frontmatter）
       const bodyContent = frontmatterMatch
         ? content.substring(frontmatterMatch[0].length).trim()
         : content
 
+      // 从文件名提取 ID（时间戳部分）
+      const id = fileName.split('-')[0] || fileName.replace('.md', '')
+
+      // 解析标签（支持数组格式和逗号分隔格式）
+      let tags: string[] = []
+      if (frontmatter.tags) {
+        try {
+          // 尝试 JSON 数组格式
+          tags = JSON.parse(frontmatter.tags.replace(/'/g, '"'))
+        } catch {
+          // 逗号分隔格式
+          tags = frontmatter.tags.split(',').map(t => t.trim()).filter(Boolean)
+        }
+      }
+
+      // 计算阅读时间（按中文每分钟300字，英文每分钟200词）
+      const chineseChars = (bodyContent.match(/[\u4e00-\u9fa5]/g) || []).length
+      const englishWords = bodyContent.replace(/[\u4e00-\u9fa5]/g, ' ').split(/\s+/).filter(Boolean).length
+      const readTime = Math.max(1, Math.ceil((chineseChars / 300 + englishWords / 200)))
+
       return {
+        id,
         fileName,
         title: frontmatter.title || fileName.replace('.md', ''),
         category: frontmatter.category || '',
-        tags: frontmatter.tags ? JSON.parse(frontmatter.tags.replace(/'/g, '"')) : [],
-        author: frontmatter.author || '',
-        date: frontmatter.date || '',
+        tags,
+        author: frontmatter.author || 'Sunrisies',
+        createdAt: frontmatter.date || new Date().toISOString(),
+        updatedAt: frontmatter.date || new Date().toISOString(),
+        readTime,
+        viewCount: Math.floor(Math.random() * 1000),
+        commentCount: Math.floor(Math.random() * 50),
+        likeCount: Math.floor(Math.random() * 100),
         coverImage: frontmatter.coverImage || '',
         excerpt: frontmatter.excerpt || bodyContent.substring(0, 200).replace(/[#*\n]/g, ' ').trim(),
         content: bodyContent,
@@ -56,10 +83,16 @@ export default defineEventHandler(async (event) => {
 
   // 按时间倒序排列
   articles.sort((a, b) => {
-    const dateA = new Date(a.date || 0).getTime()
-    const dateB = new Date(b.date || 0).getTime()
+    const dateA = new Date(a.createdAt || 0).getTime()
+    const dateB = new Date(b.createdAt || 0).getTime()
     return dateB - dateA
   })
+
+  // 如果指定了 ID，返回单篇文章
+  if (articleId) {
+    const article = articles.find(a => a.id === articleId)
+    return { article: article || null }
+  }
 
   return { articles, total: articles.length }
 })
