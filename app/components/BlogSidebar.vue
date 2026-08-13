@@ -1,13 +1,13 @@
 <template>
-  <aside class="py-2 px-6 bg-white w-[20rem] rounded-lg shadow-md ring-1 ring-gray-200 fixed">
+  <aside class="py-2 px-6 bg-white dark:bg-gray-900 w-[20rem] rounded-lg shadow-md ring-1 ring-gray-200 dark:ring-gray-800 fixed">
     <!-- 文章目录 -->
-    <div class="border-b border-gray-200 pb-6">
-      <p class="text-sm font-semibold text-gray-800 mb-3">目录</p>
+    <div class="border-b border-gray-200 dark:border-gray-800 pb-6">
+      <p class="text-sm font-semibold text-gray-800 dark:text-white mb-3">目录</p>
       <nav v-if="tocLinks.length" class="relative">
         <!-- 左侧边框线 -->
-        <div class="absolute start-0 top-0 bottom-0 w-px bg-gray-200"></div>
+        <div class="absolute start-0 top-0 bottom-0 w-px bg-gray-200 dark:bg-gray-700"></div>
         <!-- 激活指示器 -->
-        <div class="absolute start-0 top-0 w-0.5 bg-emerald-500 rounded-full transition-all duration-200 ease-out"
+        <div class="absolute start-0 top-0 w-0.5 bg-emerald-500 dark:bg-emerald-400 rounded-full transition-all duration-200 ease-out"
           :style="indicatorStyle"></div>
         
         <ul class="ps-4 min-w-0">
@@ -15,35 +15,35 @@
             <li class="min-w-0">
               <a :href="`#${link.id}`" @click.prevent="scrollTo(link.id)"
                 class="block py-1.5 text-sm transition-colors cursor-pointer"
-                :class="activeId === link.id ? 'text-emerald-600 font-medium' : 'text-gray-500 hover:text-gray-700'">
+                :class="activeId === link.id ? 'text-emerald-600 dark:text-emerald-400 font-medium' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'">
                 {{ link.text }}
               </a>
             </li>
             <li v-for="child in link.children" :key="child.id" class="min-w-0">
               <a :href="`#${child.id}`" @click.prevent="scrollTo(child.id)"
                 class="block py-1.5 pl-4 text-sm transition-colors cursor-pointer"
-                :class="activeId === child.id ? 'text-emerald-600 font-medium' : 'text-gray-400 hover:text-gray-600'">
+                :class="activeId === child.id ? 'text-emerald-600 dark:text-emerald-400 font-medium' : 'text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-400'">
                 {{ child.text }}
               </a>
             </li>
           </template>
         </ul>
       </nav>
-      <p v-else class="text-sm text-gray-400">暂无目录</p>
+      <p v-else class="text-sm text-gray-400 dark:text-gray-500">暂无目录</p>
     </div>
 
     <!-- 热门文章 -->
     <div class="mt-2">
-      <h3 class="text-lg font-semibold text-gray-800 mb-2 pb-2 border-b-2 border-gray-200">热门文章</h3>
+      <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-2 pb-2 border-b-2 border-gray-200 dark:border-gray-700">热门文章</h3>
       <ul class="list-none p-0 m-0">
         <li v-for="article in popularArticles" :key="article.id"
-          class="mb-3 pb-3 border-b border-gray-100 last:border-0">
+          class="mb-3 pb-3 border-b border-gray-100 dark:border-gray-800 last:border-0">
           <NuxtLink :to="`/article/${article.id}`" class="block no-underline">
             <span
-              class="block text-sm text-gray-800 leading-snug transition-colors duration-200 hover:text-emerald-600">
+              class="block text-sm text-gray-800 dark:text-gray-300 leading-snug transition-colors duration-200 hover:text-emerald-600 dark:hover:text-emerald-400">
               {{ article.title }}
             </span>
-            <span class="block text-xs text-gray-400 mt-1">{{ article.viewCount }} 次阅读</span>
+            <span class="block text-xs text-gray-400 dark:text-gray-500 mt-1">{{ article.viewCount }} 次阅读</span>
           </NuxtLink>
         </li>
       </ul>
@@ -51,10 +51,10 @@
 
     <!-- 文章分类 -->
     <div>
-      <h3 class="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">文章分类</h3>
+      <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4 pb-2 border-b-2 border-gray-200 dark:border-gray-700">文章分类</h3>
       <div class="flex flex-wrap gap-2">
         <span v-for="category in categories" :key="category.id"
-          class="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-xs rounded-full transition-all duration-200 cursor-pointer hover:bg-emerald-600 hover:text-white">
+          class="inline-block px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs rounded-full transition-all duration-200 cursor-pointer hover:bg-emerald-600 dark:hover:bg-emerald-500 hover:text-white">
           {{ category.name }} ({{ category.count }})
         </span>
       </div>

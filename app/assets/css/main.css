@@ -4,3 +4,109 @@
 :root {
     --ui-header-height: 5rem;
 }
+
+/* comark 全局样式 - 使用 !important 确保覆盖 */
+.comark-markdown,
+.markdown-content,
+.prose {
+    color: #374151 !important;
+}
+
+.dark .comark-markdown,
+.dark .markdown-content,
+.dark .prose {
+    color: #e5e7eb !important;
+}
+
+/* 确保 comark 渲染的元素在暗黑模式下有正确的颜色 */
+.comark-markdown h1,
+.comark-markdown h2,
+.comark-markdown h3,
+.comark-markdown h4,
+.comark-markdown h5,
+.comark-markdown h6 {
+    color: #111827 !important;
+}
+
+.dark .comark-markdown h1,
+.dark .comark-markdown h2,
+.dark .comark-markdown h3,
+.dark .comark-markdown h4,
+.dark .comark-markdown h5,
+.dark .comark-markdown h6 {
+    color: #f9fafb !important;
+}
+
+.comark-markdown p,
+.comark-markdown li,
+.comark-markdown td,
+.comark-markdown th {
+    color: #374151 !important;
+}
+
+.dark .comark-markdown p,
+.dark .comark-markdown li,
+.dark .comark-markdown td,
+.dark .comark-markdown th {
+    color: #e5e7eb !important;
+}
+
+/* 强文本样式 */
+.comark-markdown strong,
+.prose strong,
+article strong {
+    color: #111827 !important;
+}
+
+.dark .comark-markdown strong,
+.dark .prose strong,
+.dark article strong {
+    color: #ffffff !important;
+}
+
+/* 列表项样式 */
+.comark-markdown ul,
+.comark-markdown ol,
+.prose ul,
+.prose ol,
+article ul,
+article ol {
+    list-style-position: outside !important;
+}
+
+.comark-markdown ul li,
+.comark-markdown ol li,
+.prose ul li,
+.prose ol li,
+article ul li,
+article ol li {
+    color: #374151 !important;
+}
+
+.dark .comark-markdown ul li,
+.dark .comark-markdown ol li,
+.dark .prose ul li,
+.dark .prose ol li,
+.dark article ul li,
+.dark article ol li {
+    color: #e5e7eb !important;
+}
+
+/* 列表项中的强文本 */
+.comark-markdown li strong,
+.comark-markdown li strong,
+.prose li strong,
+.prose li strong,
+article li strong,
+article li strong {
+    color: #111827 !important;
+}
+
+.dark .comark-markdown li strong,
+.dark .comark-markdown li strong,
+.dark .prose li strong,
+.dark .prose li strong,
+.dark article li strong,
+.dark article li strong {
+    color: #ffffff !important;
+}

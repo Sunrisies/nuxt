@@ -18,7 +18,7 @@ const items: NavigationMenuItem[] = [
 </script>
 
 <template>
-    <div class="flex w-full  bg-white border-t border-gray-200 pt-4">
+    <div class="flex w-full bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 pt-4">
         <UFooter class="w-full max-w-7xl m-auto ">
             <template #left>
                 <p class="text-muted text-sm">Sunrise © {{ new Date().getFullYear() }}</p>

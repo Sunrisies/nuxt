@@ -35,4 +35,8 @@ export default defineNuxtConfig({
   },
   compatibilityDate: 'latest',
   devtools: { enabled: true },
+  // 启用实验性功能
+  experimental: {
+    viewTransition: true,
+  },
 })
