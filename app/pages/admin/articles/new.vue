@@ -73,142 +73,143 @@
     <input type="file" ref="contentImageInput" @change="handleContentImageUpload" accept=".jpg,.jpeg,.png,.webp"
       class="hidden" />
 
-    <!-- 发布面板 - 侧滑抽屉 -->
+    <!-- 发布面板 - 居中弹窗 -->
     <Teleport to="body">
       <Transition name="fade">
-        <div v-if="showPublishPanel" class="fixed inset-0 bg-black bg-opacity-40 z-40"
-          @click="showPublishPanel = false"></div>
-      </Transition>
-      <Transition name="slide-right">
-        <div v-if="showPublishPanel"
-          class="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col">
-          <!-- 面板头部 -->
-          <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-            <h2 class="text-lg font-semibold text-gray-900">发布文章</h2>
-            <button @click="showPublishPanel = false" class="p-1 rounded hover:bg-gray-100">
-              <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          <!-- 面板内容 -->
-          <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
-            <!-- 文章标题 -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
-                文章标题 <span class="text-red-500">*</span>
-              </label>
-              <input v-model="form.title" type="text" maxlength="100"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors"
-                :class="{ 'border-red-500': errors.title }" placeholder="请输入文章标题" />
-              <div class="flex justify-between mt-1">
-                <p v-if="errors.title" class="text-sm text-red-500">{{ errors.title }}</p>
-                <span class="text-sm text-gray-400 ml-auto">{{ form.title.length }}/100</span>
-              </div>
-            </div>
-
-            <!-- 分类 -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
-                文章分类 <span class="text-red-500">*</span>
-              </label>
-              <select v-model="form.category"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors bg-white"
-                :class="{ 'border-red-500': errors.category }">
-                <option value="">请选择分类</option>
-                <option v-for="cat in categories" :key="cat.id" :value="cat.id">
-                  {{ cat.name }}
-                </option>
-              </select>
-              <p v-if="errors.category" class="mt-1 text-sm text-red-500">{{ errors.category }}</p>
-            </div>
-
-            <!-- 标签 -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">
-                文章标签 <span class="text-red-500">*</span>
-              </label>
-              <div class="flex flex-wrap gap-2">
-                <span v-for="tag in tags" :key="tag.id" @click="toggleTag(tag.id)"
-                  class="inline-flex items-center px-3 py-1 rounded-full text-sm cursor-pointer transition-colors"
-                  :class="form.tags.includes(tag.id)
-                    ? 'bg-emerald-500 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'">
-                  {{ tag.name }}
-                </span>
-              </div>
-              <p v-if="errors.tags" class="mt-1 text-sm text-red-500">{{ errors.tags }}</p>
-            </div>
-
-            <!-- 封面图上传 -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">封面图</label>
-              <div
-                class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-emerald-500 transition-colors"
-                :class="{ 'border-red-500': errors.coverImage }" @dragover.prevent @drop.prevent="handleDrop">
-                <div v-if="!coverPreview" class="space-y-2">
-                  <svg class="mx-auto h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 48 48">
-                    <path
-                      d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
-                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <div v-if="showPublishPanel" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 flex items-center justify-center p-4"
+          @click.self="showPublishPanel = false">
+          <Transition name="scale">
+            <div v-if="showPublishPanel"
+              class="bg-white rounded-xl shadow-2xl w-full max-w-lg flex flex-col">
+              <!-- 面板头部 -->
+              <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">发布文章</h2>
+                <button @click="showPublishPanel = false" class="p-1 rounded hover:bg-gray-100">
+                  <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                   </svg>
-                  <p class="text-sm text-gray-500">拖拽或点击上传</p>
-                  <p class="text-xs text-gray-400">JPG、PNG、WEBP，≤5MB</p>
-                </div>
-                <div v-else class="relative">
-                  <img :src="coverPreview" alt="封面预览" class="max-h-32 mx-auto rounded-lg" />
-                  <button type="button" @click="removeCover"
-                    class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-                <input type="file" ref="fileInput" @change="handleFileSelect" accept=".jpg,.jpeg,.png,.webp"
-                  class="hidden" />
-                <button v-if="!coverPreview" type="button" @click="$refs.fileInput.click()"
-                  class="mt-3 inline-flex items-center px-3 py-1.5 border border-gray-300 shadow-sm text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
-                  选择文件
                 </button>
               </div>
-              <p v-if="errors.coverImage" class="mt-1 text-sm text-red-500">{{ errors.coverImage }}</p>
-            </div>
 
-            <!-- 摘要 -->
-            <div>
-              <label class="block text-sm font-medium text-gray-700 mb-2">文章摘要</label>
-              <textarea v-model="form.excerpt" rows="3"
-                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors text-sm"
-                placeholder="可选，用于列表展示"></textarea>
-            </div>
-          </div>
+              <!-- 面板内容 -->
+              <div class="px-6 py-6 space-y-5">
+                <!-- 文章标题 -->
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    文章标题 <span class="text-red-500">*</span>
+                  </label>
+                  <input v-model="form.title" type="text" maxlength="100"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors"
+                    :class="{ 'border-red-500': errors.title }" placeholder="请输入文章标题" />
+                  <div class="flex justify-between mt-1">
+                    <p v-if="errors.title" class="text-sm text-red-500">{{ errors.title }}</p>
+                    <span class="text-sm text-gray-400 ml-auto">{{ form.title.length }}/100</span>
+                  </div>
+                </div>
 
-          <!-- 面板底部 -->
-          <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
-            <div class="text-sm text-gray-500">
-              内容: {{ form.content.length }} 字符
+                <!-- 分类 -->
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    文章分类 <span class="text-red-500">*</span>
+                  </label>
+                  <select v-model="form.category"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors bg-white"
+                    :class="{ 'border-red-500': errors.category }">
+                    <option value="">请选择分类</option>
+                    <option v-for="cat in categories" :key="cat.id" :value="cat.id">
+                      {{ cat.name }}
+                    </option>
+                  </select>
+                  <p v-if="errors.category" class="mt-1 text-sm text-red-500">{{ errors.category }}</p>
+                </div>
+
+                <!-- 标签 -->
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    文章标签 <span class="text-red-500">*</span>
+                  </label>
+                  <div class="flex flex-wrap gap-2">
+                    <span v-for="tag in tags" :key="tag.id" @click="toggleTag(tag.id)"
+                      class="inline-flex items-center px-3 py-1 rounded-full text-sm cursor-pointer transition-colors"
+                      :class="form.tags.includes(tag.id)
+                        ? 'bg-emerald-500 text-white'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+                      {{ tag.name }}
+                    </span>
+                  </div>
+                  <p v-if="errors.tags" class="mt-1 text-sm text-red-500">{{ errors.tags }}</p>
+                </div>
+
+                <!-- 封面图上传 -->
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">封面图</label>
+                  <div
+                    class="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-emerald-500 transition-colors"
+                    :class="{ 'border-red-500': errors.coverImage }" @dragover.prevent @drop.prevent="handleDrop">
+                    <div v-if="!coverPreview" class="space-y-2">
+                      <svg class="mx-auto h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 48 48">
+                        <path
+                          d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <p class="text-sm text-gray-500">拖拽或点击上传</p>
+                      <p class="text-xs text-gray-400">JPG、PNG、WEBP，≤5MB</p>
+                    </div>
+                    <div v-else class="relative">
+                      <img :src="coverPreview" alt="封面预览" class="max-h-32 mx-auto rounded-lg" />
+                      <button type="button" @click="removeCover"
+                        class="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </button>
+                    </div>
+                    <input type="file" ref="fileInput" @change="handleFileSelect" accept=".jpg,.jpeg,.png,.webp"
+                      class="hidden" />
+                    <button v-if="!coverPreview" type="button" @click="$refs.fileInput.click()"
+                      class="mt-3 inline-flex items-center px-3 py-1.5 border border-gray-300 shadow-sm text-xs font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                      选择文件
+                    </button>
+                  </div>
+                  <p v-if="errors.coverImage" class="mt-1 text-sm text-red-500">{{ errors.coverImage }}</p>
+                </div>
+
+                <!-- 摘要 -->
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">文章摘要</label>
+                  <textarea v-model="form.excerpt" rows="3"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors text-sm"
+                    placeholder="可选，用于列表展示"></textarea>
+                </div>
+              </div>
+
+              <!-- 面板底部 -->
+              <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                <div class="text-sm text-gray-500">
+                  内容: {{ form.content.length }} 字符
+                </div>
+                <div class="flex items-center gap-3">
+                  <button @click="showPublishPanel = false"
+                    class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+                    取消
+                  </button>
+                  <button @click="handleSubmit" :disabled="isSubmitting"
+                    class="px-6 py-2 bg-emerald-500 text-white text-sm font-medium rounded-lg hover:bg-emerald-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span v-if="isSubmitting" class="flex items-center gap-2">
+                      <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                        </path>
+                      </svg>
+                      提交中...
+                    </span>
+                    <span v-else>确认发布</span>
+                  </button>
+                </div>
+              </div>
             </div>
-            <div class="flex items-center gap-3">
-              <button @click="showPublishPanel = false"
-                class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
-                取消
-              </button>
-              <button @click="handleSubmit" :disabled="isSubmitting"
-                class="px-6 py-2 bg-emerald-500 text-white text-sm font-medium rounded-lg hover:bg-emerald-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                <span v-if="isSubmitting" class="flex items-center gap-2">
-                  <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                    </path>
-                  </svg>
-                  提交中...
-                </span>
-                <span v-else>确认发布</span>
-              </button>
-            </div>
-          </div>
+          </Transition>
         </div>
       </Transition>
     </Teleport>
@@ -597,14 +598,25 @@ async function handleSubmit() {
   opacity: 0;
 }
 
-.slide-right-enter-active,
-.slide-right-leave-active {
-  transition: transform 0.3s ease;
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
 }
 
-.slide-right-enter-from,
-.slide-right-leave-to {
-  transform: translateX(100%);
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.scale-enter-active,
+.scale-leave-active {
+  transition: all 0.2s ease;
+}
+
+.scale-enter-from,
+.scale-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
 }
 
 /* Markdown 预览样式 */
